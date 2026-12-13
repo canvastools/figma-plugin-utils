@@ -68,11 +68,17 @@ export type TCatalogLibrary = {
 /**
  * The data of a list of variables and styles. The sandbox sends it to the UI with no change.
  *
- * `isScanned` is `false` until the first scan ends. An empty `items` after the scan means that the file has no rows.
+ * `isScanned` is `false` until the first scan ends. An empty `items` after a scan without `isScanFailed` means that the file has no rows.
  * `items` holds the rows of the file, and the rows of a library after its first read.
+ * After a failed scan, `items` keeps the rows of the last scan that read the file, or no rows of the file.
  */
 export type TCatalogData = {
   isScanned: boolean
+  /**
+   * `true` when the last scan failed to read the variables or the styles of the file.
+   * Absent means `false`, so data that a project writes by hand needs no change.
+   */
+  isScanFailed?: boolean
   items: TCatalogItem[]
   libraries: TCatalogLibrary[]
 }

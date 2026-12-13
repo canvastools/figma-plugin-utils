@@ -76,6 +76,7 @@ type TRun = { aborted: boolean }
  * - Call `readLibrary` when the user opens the section of a library, with the types that the field accepts.
  * - Call `stopLibrary(null)` when the UI closes the list.
  * - Use `findVariableAsync` to get the `Variable` of a row that the user selected. A row is a `TPublishedRef`.
+ * - Show a message to the user when `isScanFailed` is `true`.
  *
  * @example
  * // The plugin code: the catalog sends its data to the UI
@@ -104,6 +105,7 @@ class VariableCatalog {
   private readonly runs = new Map<string, TRun>()
   private data: TCatalogData
   private publishedAt = 0
+  private isScanFailed = false
 
   constructor({ styles = ALL_STYLE_TYPES, onChange, publishEvery = 250 }: TVariableCatalogOptions = {}) {
     this.styleTypes = styles
@@ -124,9 +126,12 @@ class VariableCatalog {
     try {
       const [variables, styles] = await Promise.all([this.readLocalVariablesAsync(), this.readLocalStylesAsync()])
       this.localItems = [...variables, ...styles]
+      this.isScanFailed = false
     } catch (error) {
       console.log('Error in VariableCatalog.scanAsync() :', error)
+      // The rows of the last scan stay, and the data tells the UI that they are old.
       this.localItems = this.localItems ?? []
+      this.isScanFailed = true
     }
 
     this.libraryCollections = await getLibraryVariableCollectionsAsync()
@@ -208,6 +213,7 @@ class VariableCatalog {
 
     return {
       isScanned: this.localItems !== null,
+      isScanFailed: this.isScanFailed,
       items: [...(this.localItems ?? []), ...names.flatMap((name) => this.libraryRows.get(name) ?? [])],
       libraries,
     }
