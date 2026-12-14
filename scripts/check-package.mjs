@@ -50,13 +50,15 @@ for (const { condition, file } of targets) {
   }
 }
 
-const [pack] = JSON.parse(
+const packResult = JSON.parse(
   execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
     cwd: root,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   }),
 )
+// npm 11 gives an array of packages. npm 12 gives an object with the name of the package as the key.
+const [pack] = Array.isArray(packResult) ? packResult : Object.values(packResult)
 const packed = new Set(pack.files.map(({ path }) => path))
 
 for (const { file } of targets) {
