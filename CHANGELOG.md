@@ -1,6 +1,6 @@
 # Changelog
 
-### Unpublished
+### Version 2.4.0
 
 - Added:
   - `colorToHsl`, `hslToColor`, `THsl`: a color as HSL and back
