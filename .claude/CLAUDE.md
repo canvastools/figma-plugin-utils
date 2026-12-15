@@ -32,6 +32,13 @@ npm run format:check
 
 The release and the publication are in `PUBLICATION.md`.
 
+## Review
+
+The settings of the skill `figma-project-review` from the Claude plugin `figma-skills`.
+
+- Checks: `npm run lint`, `npm run typecheck`, `npm run format:check`.
+- Do not run `format`, `lint:fix`, `build`, `prod`, `lockfile` or `version:bump`: they write the files.
+
 ## Code
 
 - One helper in one file of `src/`, named as the helper: `getPageOfNode.ts` exports `getPageOfNode`.
