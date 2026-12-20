@@ -16,7 +16,7 @@ import { hasInstanceAncestor } from './hasInstanceAncestor'
  *
  * @example
  * if (!clearChildren(frame)) {
- *   // A leaf, an instance or its content, or a node that is gone: the helper changed nothing
+ *   // A leaf, an instance or its content, or a deleted node: the helper changed nothing
  * }
  */
 const clearChildren = (node: SceneNode): boolean => {

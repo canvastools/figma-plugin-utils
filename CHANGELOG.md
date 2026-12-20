@@ -1,5 +1,16 @@
 # Changelog
 
+### Unpublished
+
+- Changed:
+  - `onError` of `DocumentStorage` and of `pluginDataAdapter` gets `corrupt` for a stored text that is not JSON
+  - `getMainComponentOfInstanceAsync` does not log a library that is not available
+
+- Fixed:
+  - `ClientStorage` wrote the defaults over the stored data after a failed read. Now `initAsync` writes nothing, and `writeAsync` gives `false` until an `initAsync` reads the storage
+  - `isComponentNode`, `isComponentSetNode`, `isFrameNode`, `isInstanceNode`, `isPageNode` and `isOneOfNodeType` threw on a deleted node. They give `false`
+  - An error in `onChange` of `VariableCatalog`, in `onApiCall` of `importComponentOrSetByKeyAsync`, in `isLogEnabled` of `createLogger` or in `write` of `initStorageAsync` stopped the helper. It goes to the log
+
 ### Version 2.4.0
 
 - Added:

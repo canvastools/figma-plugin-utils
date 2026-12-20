@@ -6,7 +6,7 @@
  *
  * The result is an empty list when the component declares no swap properties.
  * It is also empty when the helper cannot read the definitions:
- * a dead node, a removed library.
+ * a deleted node, a removed library.
  * With no keys, no instance is a swap target. So both cases mean the same for the only use of the list.
  *
  * - Use it with `isInstanceSwapTarget` to tell a fixed layer from a variable place.
@@ -23,7 +23,7 @@ const getKeysOfInstanceSwapProperties = (node: ComponentNode | ComponentSetNode)
 
     for (const key in node.componentPropertyDefinitions) {
       if (node.componentPropertyDefinitions[key].type === 'INSTANCE_SWAP') {
-        ids.add(key as string)
+        ids.add(key)
       }
     }
 

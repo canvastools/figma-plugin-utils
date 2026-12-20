@@ -1,7 +1,7 @@
 /**
  * `true` when the node still exists and the plugin can read it.
  *
- * It is not the same as `node.removed`. A node that is really gone throws on each property read, also on `removed`.
+ * It is not the same as `node.removed`. A deleted node can throw on each property read, also on `removed`.
  * So the check has a guard.
  * Code that holds a node across an `await` needs it: the user can delete or undo during the call.
  *

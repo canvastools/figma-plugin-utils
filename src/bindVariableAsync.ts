@@ -9,7 +9,7 @@ import { findVariableAsync } from './findVariableAsync'
  * Then the node does not change.
  *
  * Figma refuses a binding when the type of the variable does not fit the field.
- * It also refuses it when the node does not have the field or the node is removed.
+ * It also refuses it when the node does not have the field or the node is deleted.
  *
  * - Use `bindVariableToPaintAsync` for a fill or a stroke. A paint has its own binding.
  * - Pass `null` as the reference to remove the binding of the property.

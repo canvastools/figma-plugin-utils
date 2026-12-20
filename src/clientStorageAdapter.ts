@@ -10,6 +10,11 @@ import { reportStorageError } from './reportStorageError'
  * `write` gives `false` when Figma refuses the value, for example when the storage is full.
  * `onError` then gets `quota` or `write`.
  *
+ * With this adapter, `initStorageAsync` cannot tell a failed read from an absent key.
+ * It then writes the defaults over the stored data.
+ *
+ * - Use `ClientStorage` for versioned data.
+ *
  * @example
  * const { read, write } = clientStorageAdapter<TClientData>('my-plugin')
  */
@@ -20,7 +25,7 @@ const clientStorageAdapter = <T>(key: string, onError?: TStorageErrorHandler): T
 
       return (data as T) ?? null
     } catch (error) {
-      reportStorageError('clientStorageAdapter().read', 'unavailable', error, onError)
+      reportStorageError({ source: 'clientStorageAdapter().read', kind: 'unavailable', error, onError })
 
       return null
     }
@@ -31,7 +36,12 @@ const clientStorageAdapter = <T>(key: string, onError?: TStorageErrorHandler): T
 
       return true
     } catch (error) {
-      reportStorageError('clientStorageAdapter().write', isQuotaError(error) ? 'quota' : 'write', error, onError)
+      reportStorageError({
+        source: 'clientStorageAdapter().write',
+        kind: isQuotaError(error) ? 'quota' : 'write',
+        error,
+        onError,
+      })
 
       return false
     }

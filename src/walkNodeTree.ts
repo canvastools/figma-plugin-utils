@@ -19,10 +19,12 @@ export type TWalkNodeTreeOptions = {
   includeRoot?: boolean
 }
 
+type TStackEntry = { node: BaseNode; depth: number; isVisitSkipped: boolean }
+
 /**
  * Visits each node under a root, one call for each node.
  *
- * It is the walk that each module needs: an explicit stack and not recursion, dead handles skipped, nothing thrown.
+ * It is the walk that each module needs: an explicit stack and not recursion, deleted nodes skipped, nothing thrown.
  * It answers no question itself. `visit` holds all the policy, so one walk serves callers with different rules.
  *
  * Two callers have different rules for the same nodes. The boolean pass of a variant skips a layer that a designer hid by hand.
@@ -73,20 +75,18 @@ const walkNodeTree = (
   options: TWalkNodeTreeOptions = {},
 ): void => {
   /* The root is only skipped as a visit — its content is what the walk is for */
-  const stack: Array<{ node: BaseNode; depth: number; skipVisit: boolean }> = [
-    { node: root, depth: 0, skipVisit: !options.includeRoot },
-  ]
+  const stack: TStackEntry[] = [{ node: root, depth: 0, isVisitSkipped: !options.includeRoot }]
 
   try {
     while (stack.length) {
-      const current = stack.pop() as { node: BaseNode; depth: number; skipVisit: boolean }
+      const current = stack.pop() as TStackEntry
 
       if (!isNodeAlive(current.node)) {
         continue
       }
 
       /* A document and a page are walked through rather than visited — neither is a layer */
-      const sceneNode = current.skipVisit ? null : asSceneNode(current.node)
+      const sceneNode = current.isVisitSkipped ? null : asSceneNode(current.node)
 
       if (sceneNode) {
         const verdict = visit(sceneNode, current.depth)
@@ -109,7 +109,7 @@ const walkNodeTree = (
 
       /* Backwards, so the first child is the first one popped and the order is the panel's */
       for (let index = children.length - 1; index >= 0; index--) {
-        stack.push({ node: children[index], depth, skipVisit: false })
+        stack.push({ node: children[index], depth, isVisitSkipped: false })
       }
     }
   } catch (error) {

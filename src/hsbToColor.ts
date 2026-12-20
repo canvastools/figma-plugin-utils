@@ -1,5 +1,7 @@
 import type { TColor, THsb } from './colorTypes'
 
+import { clampToUnit } from './clampToUnit'
+
 /**
  * A color in HSB as a color in 0–1.
  *
@@ -10,26 +12,25 @@ import type { TColor, THsb } from './colorTypes'
  * hsbToColor({ h: 30, s: 1, b: 1, a: 1 })   // { r: 1, g: 0.5, b: 0, a: 1 }
  */
 const hsbToColor = (hsb: THsb): TColor => {
-  const clamp = (value: number) => Math.min(Math.max(value, 0), 1)
-  const h = ((hsb.h % 360) + 360) % 360
-  const s = clamp(hsb.s)
-  const v = clamp(hsb.b)
-  const a = clamp(hsb.a)
+  const hue = ((hsb.h % 360) + 360) % 360
+  const saturation = clampToUnit(hsb.s)
+  const brightness = clampToUnit(hsb.b)
+  const alpha = clampToUnit(hsb.a)
 
-  const chroma = v * s
-  const x = chroma * (1 - Math.abs(((h / 60) % 2) - 1))
-  const m = v - chroma
-  const sector = Math.floor(h / 60)
+  const chroma = brightness * saturation
+  const second = chroma * (1 - Math.abs(((hue / 60) % 2) - 1))
+  const offset = brightness - chroma
+  const sector = Math.floor(hue / 60)
   const [r, g, b] = [
-    [chroma, x, 0],
-    [x, chroma, 0],
-    [0, chroma, x],
-    [0, x, chroma],
-    [x, 0, chroma],
-    [chroma, 0, x],
+    [chroma, second, 0],
+    [second, chroma, 0],
+    [0, chroma, second],
+    [0, second, chroma],
+    [second, 0, chroma],
+    [chroma, 0, second],
   ][sector] as [number, number, number]
 
-  return { r: r + m, g: g + m, b: b + m, a }
+  return { r: r + offset, g: g + offset, b: b + offset, a: alpha }
 }
 
 export { hsbToColor }

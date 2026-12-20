@@ -1,3 +1,5 @@
+import { MAX_ANCESTOR_STEPS } from './maxAncestorSteps'
+
 /**
  * Whether a node is in an instance.
  *
@@ -21,7 +23,7 @@ const hasInstanceAncestor = (node: BaseNode): boolean => {
 
     let currentNode: BaseNode | null = node.parent
 
-    for (let step = 0; step < 1000 && currentNode; step++) {
+    for (let step = 0; step < MAX_ANCESTOR_STEPS && currentNode; step++) {
       if (currentNode.type === 'INSTANCE') {
         return true
       }

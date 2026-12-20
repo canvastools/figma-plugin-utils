@@ -1,5 +1,7 @@
 import type { TColor, THsl } from './colorTypes'
 
+import { clampToUnit } from './clampToUnit'
+
 /**
  * A color in 0–1 as HSL: the hue in degrees, the saturation and the lightness in 0–1.
  *
@@ -25,7 +27,7 @@ const colorToHsl = (color: TColor): THsl => {
 
   const s = delta === 0 ? 0 : Math.min(delta / (1 - Math.abs(2 * l - 1)), 1)
 
-  return { h, s, l, a: Math.min(Math.max(color.a, 0), 1) }
+  return { h, s, l, a: clampToUnit(color.a) }
 }
 
 export { colorToHsl }

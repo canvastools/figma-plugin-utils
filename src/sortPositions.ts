@@ -29,6 +29,9 @@ const compareFractionalPositions = (a: string, b: string): number => {
  * Sorts a list by `position`. A map or a record does not keep an order.
  *
  * - Sort the values of a map or a record with this function before you show them.
+ *
+ * @example
+ * const items = sortPositions([...itemById.values()])
  */
 const sortPositions = <T extends { position: string }>(items: ReadonlyArray<T>): T[] =>
   [...items].sort((a, b) => compareFractionalPositions(a.position, b.position))

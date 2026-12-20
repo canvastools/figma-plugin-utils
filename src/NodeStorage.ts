@@ -13,7 +13,7 @@ import { reportStorageError } from './reportStorageError'
  * So the project tells a current node from a node to migrate or to remove.
  * The store migrates nothing, and `read` does not write: a read must not mark a node.
  *
- * Nothing throws. The store does not assume that a node is alive: a node that is gone reads as no data and refuses a write.
+ * Nothing throws. The store does not assume that a node is alive: a deleted node reads as no data and refuses a write.
  *
  * @example
  * const nodeStorage = new NodeStorage<TNodeData>({ key: 'my-plugin', version: config.version })
@@ -36,7 +36,7 @@ class NodeStorage<T> {
     this.onError = onError
   }
 
-  /** `null` when the node has no data under the key, the data is not readable, or the node is gone. */
+  /** `null` when the node has no data under the key, the data is not readable, or the node is deleted. */
   read(node: BaseNode): TNodeStoredData<T> | null {
     return pluginDataAdapter<TNodeStoredData<T>>(node, this.key).read()
   }
@@ -64,14 +64,14 @@ class NodeStorage<T> {
     return this.getVersion(node) === this.version
   }
 
-  /** Removes the entry: Figma reads an empty string as no data. `false` when the node is gone. */
+  /** Removes the entry: Figma reads an empty string as no data. `false` when the node is deleted. */
   clear(node: BaseNode): boolean {
     try {
       node.setPluginData(this.key, '')
 
       return true
     } catch (error) {
-      reportStorageError('NodeStorage.clear()', 'write', error, this.onError)
+      reportStorageError({ source: 'NodeStorage.clear()', kind: 'write', error, onError: this.onError })
 
       return false
     }

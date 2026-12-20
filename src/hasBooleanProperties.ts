@@ -8,6 +8,11 @@
  * "nothing more to list" and not a crash in the middle of a build.
  *
  * - Pass the main component or the set, not an instance. The helper reads the definitions on the component.
+ *
+ * @example
+ * const component = await getMainComponentOfInstanceAsync(instance)
+ *
+ * if (component && hasBooleanProperties(component)) addBooleanStates(component)
  */
 const hasBooleanProperties = (node: ComponentNode | ComponentSetNode): boolean => {
   try {

@@ -19,9 +19,8 @@
 const getMainComponentOfInstanceAsync = async (instance: InstanceNode): Promise<ComponentNode | null> => {
   try {
     return await instance.getMainComponentAsync()
-  } catch (error) {
-    console.log('Error in getMainComponentOfInstanceAsync() :', error)
-
+  } catch {
+    /* An expected refusal: the library of the component is not available */
     return null
   }
 }

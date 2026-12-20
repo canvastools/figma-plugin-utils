@@ -17,10 +17,14 @@
  * - Pass the key through `getPropertyName` before a user sees it.
  *
  * @example
+ * // The booleans of the component
  * const key = getBooleanPropertyKey(layer)
  *
- * // Only the booleans this component declares are of interest
  * if (key && booleanKeys.includes(key)) { ... }
+ *
+ * @example
+ * // A label for the user
+ * const label = key ? getPropertyName(key) : null
  */
 const getBooleanPropertyKey = (node: SceneNode): string | null => {
   try {

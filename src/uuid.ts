@@ -1,3 +1,6 @@
+/** The highest number of a group: five hex digits. */
+const MAX_GROUP_VALUE = 1000000
+
 /**
  * A random id of four hex groups, for an entry that the plugin stores: `'a3f1c-9b2e-4d77a-1c05f'`.
  *
@@ -9,9 +12,9 @@
  * entries.set(uuid(), { value, createdAt: new Date().toISOString() })
  */
 const uuid = (): string => {
-  const group = (): string => Math.round(Math.random() * 1000000).toString(16)
+  const createGroup = (): string => Math.round(Math.random() * MAX_GROUP_VALUE).toString(16)
 
-  return `${group()}-${group()}-${group()}-${group()}`
+  return `${createGroup()}-${createGroup()}-${createGroup()}-${createGroup()}`
 }
 
 export { uuid }

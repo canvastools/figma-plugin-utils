@@ -12,7 +12,7 @@ import { getNodeKey } from './getNodeKey'
  * Its `null` is a real answer, and callers use it in conditions. A version that returned an id gives a wrong answer for its
  * name.
  *
- * A dead node has no identity: the id of a removed node addresses nothing. So the result is `null`, and the caller decides.
+ * A deleted node has no identity: its id addresses nothing. So the result is `null`, and the caller decides.
  *
  * @example
  * const identity = getNodeIdentity(component)   // 'a1b2…' | '12:34' | null

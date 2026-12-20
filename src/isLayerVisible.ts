@@ -12,6 +12,7 @@ export type TIsLayerVisibleOptions = {
  * Code that walks components almost always counts the second type. `countPropertyBound` turns that on.
  *
  * It asks about this layer only. A visible layer in a hidden frame gives `true`, because that is the question.
+ * A node that the helper cannot read gives `false`.
  *
  * - Walk the ancestors, or use the `descend` predicate of `collectInstances`, to check the whole subtree.
  *

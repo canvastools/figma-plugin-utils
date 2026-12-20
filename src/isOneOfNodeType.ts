@@ -1,3 +1,5 @@
+import { readNodeType } from './readNodeType'
+
 /**
  * Whether a node has one of the listed types.
  *
@@ -7,13 +9,17 @@
  * It gives a plain boolean and does not narrow the node. A narrowed type needs the exact tuple of types, and a filter usually
  * does not need that work.
  *
+ * It gives `false` for a deleted node.
+ *
  * - Use `isFrameNode` and the other type predicates when the branch after the check needs the properties of the node.
  *
  * @example
  * const containers = nodes.filter((node) => isOneOfNodeType(node, ['FRAME', 'COMPONENT', 'INSTANCE']))
  */
 const isOneOfNodeType = (node: BaseNode, typeList: NodeType[]): boolean => {
-  return typeList.includes(node.type)
+  const type = readNodeType(node)
+
+  return type !== null && typeList.includes(type)
 }
 
 export { isOneOfNodeType }

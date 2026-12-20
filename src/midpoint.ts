@@ -1,10 +1,13 @@
 import { ALPHABET, BASE } from './fractionalAlphabet'
 
+/** The first position of an empty list. */
+const MIDDLE_POSITION = 'm'
+
 /**
  * A position between `a` and `b`. `null` is an end of the list: `a` is the start, and `b` is the end.
  *
  * An item keeps its place in a list with a `position` string, not a number index.
- * So an insert or a move changes one row and does not number the list again.
+ * So an insert changes one row and does not number the list again.
  * A position is a base-36 fraction in the alphabet `0-9a-z` (`'m'` ≈ 0.61…). Positions compare as strings.
  * A new position does not end in `'0'`. So a smaller position is always available, and an insert between two neighbors always
  * has room.
@@ -17,44 +20,44 @@ import { ALPHABET, BASE } from './fractionalAlphabet'
  * midpoint(null, null) // 'm'
  */
 const midpoint = (a: string | null, b: string | null): string => {
-  if (!a && !b) return 'm'
+  if (!a && !b) return MIDDLE_POSITION
 
-  const toIndices = (s: string): number[] =>
-    s
+  const toDigits = (position: string): number[] =>
+    position
       .toLowerCase()
       .split('')
-      .map((ch) => {
-        const i = ALPHABET.indexOf(ch)
-        return i === -1 ? BASE - 1 : i
+      .map((character) => {
+        const digit = ALPHABET.indexOf(character)
+        return digit === -1 ? BASE - 1 : digit
       })
 
-  const toString = (arr: number[]) => arr.map((i) => ALPHABET[i]).join('')
+  const toPosition = (digits: number[]): string => digits.map((digit) => ALPHABET[digit]).join('')
 
-  const left = a ? toIndices(a) : []
-  const right = b ? toIndices(b) : []
+  const left = a ? toDigits(a) : []
+  const right = b ? toDigits(b) : []
 
   const output: number[] = []
-  let i = 0
+  let index = 0
   /* After a digit below the digit of `b`, any later digit keeps the result below `b` */
-  let bOpen = !b
+  let isRightOpen = !b
 
   for (;;) {
-    const l = i < left.length ? left[i] : 0
-    const r = bOpen ? BASE : i < right.length ? right[i] : -1
-
     /* `b` ended while it was still a bound: the old data of the JSDoc */
-    if (r === -1) {
-      return !a ? '' : toString(output)
+    if (!isRightOpen && index >= right.length) {
+      return !a ? '' : toPosition(output)
     }
 
-    if (r - l > 1) {
-      output.push(Math.floor((l + r) / 2))
-      return toString(output)
+    const leftDigit = index < left.length ? left[index] : 0
+    const rightDigit = isRightOpen ? BASE : right[index]
+
+    if (rightDigit - leftDigit > 1) {
+      output.push(Math.floor((leftDigit + rightDigit) / 2))
+      return toPosition(output)
     }
 
-    output.push(l)
-    if (r === l + 1) bOpen = true
-    i++
+    output.push(leftDigit)
+    if (rightDigit === leftDigit + 1) isRightOpen = true
+    index++
   }
 }
 
