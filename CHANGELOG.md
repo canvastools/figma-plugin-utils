@@ -1,6 +1,6 @@
 # Changelog
 
-### Unpublished
+### Version 2.5.0
 
 - Changed:
   - `onError` of `DocumentStorage`, of `NodeStorage` and of `pluginDataAdapter` gets `corrupt` for a stored text that is not JSON
