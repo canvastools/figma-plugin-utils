@@ -1,3 +1,5 @@
+import { readNodeType } from './readNodeType'
+
 /**
  * Narrows a node to a `PageNode`.
  *
@@ -5,10 +7,12 @@
  * data of the page.
  * So the branch needs no cast.
  *
+ * It gives `false` for a deleted node.
+ *
  * - Use `getPageOfNode` to end a walk of the ancestors. Do not walk `parent` by hand.
  */
 const isPageNode = (node: BaseNode): node is PageNode => {
-  return node.type === 'PAGE'
+  return readNodeType(node) === 'PAGE'
 }
 
 export { isPageNode }

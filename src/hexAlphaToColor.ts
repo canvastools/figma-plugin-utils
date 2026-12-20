@@ -19,9 +19,9 @@ const hexAlphaToColor = (hex: string): TColor | null => {
     return null
   }
 
-  const channel = (index: number): number => parseInt(clean.slice(index, index + 2), 16) / 255
+  const readChannel = (index: number): number => parseInt(clean.slice(index, index + 2), 16) / 255
 
-  return { r: channel(0), g: channel(2), b: channel(4), a: clean.length === 8 ? channel(6) : 1 }
+  return { r: readChannel(0), g: readChannel(2), b: readChannel(4), a: clean.length === 8 ? readChannel(6) : 1 }
 }
 
 export { hexAlphaToColor }

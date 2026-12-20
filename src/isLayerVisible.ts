@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 export type TIsLayerVisibleOptions = {
   /** Whether a layer that a component property turns off counts as visible. */
   countPropertyBound?: boolean
@@ -12,6 +14,7 @@ export type TIsLayerVisibleOptions = {
  * Code that walks components almost always counts the second type. `countPropertyBound` turns that on.
  *
  * It asks about this layer only. A visible layer in a hidden frame gives `true`, because that is the question.
+ * A node that the helper cannot read gives `false`.
  *
  * - Walk the ancestors, or use the `descend` predicate of `collectInstances`, to check the whole subtree.
  *
@@ -20,6 +23,10 @@ export type TIsLayerVisibleOptions = {
  * isLayerVisible(layer, { countPropertyBound: true })  // plus what a property switches off
  */
 const isLayerVisible = (node: SceneNode, options: TIsLayerVisibleOptions = {}): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     if (node.visible) {
       return true

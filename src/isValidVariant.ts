@@ -27,7 +27,7 @@ const isValidVariant = (input: string): boolean => {
     const parts = trimmed.split('=')
     if (parts.length !== 2) return false
 
-    const [key, value] = parts.map((s) => s.trim())
+    const [key, value] = parts.map((part) => part.trim())
 
     if (!key || !value) return false
   }

@@ -3,6 +3,8 @@ import { midpoint } from './midpoint'
 /**
  * Gives new positions after a drag and drop. `updatedOrder` is the new order of the ids, `currentOrder` is the old order.
  *
+ * When an item moved, each item gets a new position, also an item that stayed in its place.
+ *
  * It returns `items` unchanged, the same reference, when no item moved.
  * It also returns `items` when `updatedOrder` is not a permutation of the current ids.
  * An order from old data can omit items, and a new order without them loses them.
@@ -16,7 +18,7 @@ const recalcPositions = <T extends { id: string; position: string }>(
   currentOrder: string[],
   updatedOrder: string[],
 ): T[] => {
-  if (currentOrder.length === updatedOrder.length && currentOrder.every((id, idx) => id === updatedOrder[idx])) {
+  if (currentOrder.length === updatedOrder.length && currentOrder.every((id, index) => id === updatedOrder[index])) {
     return items
   }
 
@@ -25,7 +27,7 @@ const recalcPositions = <T extends { id: string; position: string }>(
     return items
   }
 
-  const idToItem = new Map(items.map((i) => [i.id, i]))
+  const idToItem = new Map(items.map((item) => [item.id, item]))
 
   let previousPosition: string | null = null
   const reassigned: T[] = []

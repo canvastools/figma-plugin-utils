@@ -9,11 +9,11 @@
  * So the script builds the lockfile in a temporary directory outside the parent,
  * where npm resolves against the registry, and copies it back.
  *
- * Run this after changing anything in `dependencies` / `devDependencies`.
+ * Run this after a change of `dependencies` or `devDependencies`.
  * A plain version bump does not need it.
  */
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,6 +23,10 @@ const scratch = mkdtempSync(join(tmpdir(), 'figma-plugin-utils-lock-'))
 
 try {
   copyFileSync(join(root, 'package.json'), join(scratch, 'package.json'))
+
+  // npm keeps the versions of the old lockfile, so a new dependency does not update the other ones.
+  const oldLockfile = join(root, 'package-lock.json')
+  if (existsSync(oldLockfile)) copyFileSync(oldLockfile, join(scratch, 'package-lock.json'))
 
   execFileSync('npm', ['install', '--package-lock-only', '--ignore-scripts'], {
     cwd: scratch,

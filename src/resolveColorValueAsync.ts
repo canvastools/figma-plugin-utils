@@ -1,4 +1,5 @@
 import { applyOpacity } from './applyOpacity'
+import { clampToUnit } from './clampToUnit'
 import type { TColor } from './colorTypes'
 import { createVariableLookup } from './createVariableLookup'
 import { resolveVariableValueAsync } from './resolveVariableValueAsync'
@@ -20,6 +21,19 @@ const isColorWithOpacity = (value: unknown): value is TColorWithOpacity =>
 
 const isColor = (value: unknown): value is RGB | RGBA =>
   typeof value === 'object' && value !== null && 'r' in value && 'g' in value && 'b' in value
+
+/** The stored opacity: a number as it is, an alias as the value at the end of its chain. */
+const resolveOpacityAsync = async (
+  opacity: TColorWithOpacity['opacity'],
+  options: TResolveVariableValueOptions,
+): Promise<VariableValue | null> => {
+  if (typeof opacity === 'number') return opacity
+
+  const lookup = options.lookup ?? createVariableLookup()
+  const variable = await lookup.variableAsync(opacity.id)
+
+  return variable ? resolveVariableValueAsync(variable, { ...options, lookup }) : null
+}
 
 /**
  * The color that the value of a variable draws, from the data that Figma keeps for it.
@@ -46,20 +60,13 @@ const resolveColorValueAsync = async (
   options: TResolveVariableValueOptions = {},
 ): Promise<TColor | null> => {
   if (isColorWithOpacity(value)) {
-    const lookup = options.lookup ?? createVariableLookup()
-
-    const opacity =
-      typeof value.opacity === 'number'
-        ? value.opacity
-        : await lookup
-            .variableAsync(value.opacity.id)
-            .then((variable) => (variable ? resolveVariableValueAsync(variable, { ...options, lookup }) : null))
+    const opacity = await resolveOpacityAsync(value.opacity, options)
 
     if (typeof opacity !== 'number') {
       return null
     }
 
-    return applyOpacity(value.color, Math.min(Math.max(opacity / 100, 0), 1))
+    return applyOpacity(value.color, clampToUnit(opacity / 100))
   }
 
   return isColor(value) ? applyOpacity(value) : null

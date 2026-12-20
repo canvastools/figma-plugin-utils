@@ -1,6 +1,6 @@
 # Helpers
 
-The index of the helpers of `figma-plugin-utils`, in groups. Each row names a helper and its answer in one sentence.
+The index of the helpers of `figma-plugin-utils`, in groups. Each row names a helper and its answer in one or two sentences.
 The rules, the edge cases and the examples of a helper are in its JSDoc.
 
 - Search this index before you write a helper on Figma nodes. The package can have it already.
@@ -22,7 +22,7 @@ The rules, the edge cases and the examples of a helper are in its JSDoc.
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `isComponentNode`, `isComponentSetNode`, `isFrameNode`, `isInstanceNode`, `isPageNode` | Type guards on `BaseNode`                                                          |
 | `isOneOfNodeType(node, typeList)`                                                      | Whether the node has one of the types                                              |
-| `isNodeAlive(node)`                                                                    | Whether the handle still points at a node. A deleted node throws on each read      |
+| `isNodeAlive(node)`                                                                    | Whether the handle still points at a node. A deleted node can throw on a read      |
 | `isRemoteNode(node)`                                                                   | Whether the node comes from a library                                              |
 | `isLayerVisible(node, options?)`                                                       | The flag of the layer. As an option, it counts the layers that a boolean turns off |
 | `isNodeShown(node)`                                                                    | The visibility along the whole chain of ancestors, up to the page                  |
@@ -36,7 +36,7 @@ The rules, the edge cases and the examples of a helper are in its JSDoc.
 | ----------------------- | ----------------------------------------------------------------------------------- |
 | `getNodeKey(node)`      | The publish key of a node that has one                                              |
 | `getNodeIdentity(node)` | The key when there is one, the id otherwise. Store it when both types of node occur |
-| `describeNode(node)`    | `{ id, name }`, also for a dead node, for logs and error messages                   |
+| `describeNode(node)`    | `{ id, name }`, also for a deleted node, for logs and error messages                |
 | `getPageOfNode(node)`   | The page of a node, or `null`. A remote or detached node has no page                |
 
 **Components, variants, properties**
@@ -49,7 +49,7 @@ The rules, the edge cases and the examples of a helper are in its JSDoc.
 | `parseVariantName(name)`                                                            | `'Size=Large, State=Hover'` → `{ Size: 'Large', State: 'Hover' }`                      |
 | `isValidVariant(input)`                                                             | Whether a string parses as a variant name                                              |
 | `getPropertyName(key)`                                                              | The readable half of `'Show icon#12:3'`                                                |
-| `getBooleanPropertyKey(node)`, `hasBooleanProperties(node)`                         | The boolean property keys of a node and of a component                                 |
+| `getBooleanPropertyKey(node)`, `hasBooleanProperties(node)`                         | The key of the boolean that hides a layer, or `null`. Whether a component has booleans |
 | `getKeysOfInstanceSwapProperties(node)`, `isInstanceSwapTarget(instance, swapKeys)` | The instance swap properties                                                           |
 | `getBoundVariableRefs(node)`                                                        | Each variable that a node binds, from the three places of Figma, with no duplicates    |
 | `matchVariantName(name, keys)`                                                      | The values of a variant name, checked against the keys of its set                      |
@@ -98,14 +98,14 @@ Hex is always upper case.
 **Order**
 
 Fractional indexes: an item keeps its place in a list with a `position` string, not a number index.
-So a move of one item changes one row and does not number the list again.
+So an insert changes one row and does not number the list again. `recalcPositions` gives each item a new position.
 
-|                                                       |                                                                            |
-| ----------------------------------------------------- | -------------------------------------------------------------------------- |
-| `midpoint(a, b)`                                      | A position between two. `null` is an end of the list                       |
-| `findPositionAfter(prev)`, `findPositionBefore(next)` | A position after or before one. `null` gives the end or the start          |
-| `sortPositions(items)`                                | The items in list order by `position`, for the values of a map or a record |
-| `recalcPositions(items, currentOrder, updatedOrder)`  | New positions after a drag and drop. The same array when nothing moved     |
+|                                                       |                                                                                     |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `midpoint(a, b)`                                      | A position between two. `null` is an end of the list                                |
+| `findPositionAfter(prev)`, `findPositionBefore(next)` | A position after or before one. `null` gives the end or the start                   |
+| `sortPositions(items)`                                | The items in list order by `position`, for the values of a map or a record          |
+| `recalcPositions(items, currentOrder, updatedOrder)`  | New positions of all items after a drag and drop. The same array when nothing moved |
 
 ```ts
 import { findPositionAfter, recalcPositions, sortPositions } from 'figma-plugin-utils'
@@ -152,12 +152,6 @@ const reordered = recalcPositions(items, currentIds, draggedIds)
 |                                          |                                                                                          |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `createLogger(scope, { isLogEnabled? })` | A logger for one scope. The payload is a function, so a logger that is off costs nothing |
-
-```ts
-const log = createLogger('selection', { isLogEnabled: () => config.debug })
-
-log(() => ({ nodes: selection.map((node) => node.name) }))
-```
 
 **Widgets**
 

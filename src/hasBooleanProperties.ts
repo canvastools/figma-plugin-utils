@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * Whether a component declares one or more BOOLEAN properties.
  *
@@ -8,8 +10,17 @@
  * "nothing more to list" and not a crash in the middle of a build.
  *
  * - Pass the main component or the set, not an instance. The helper reads the definitions on the component.
+ *
+ * @example
+ * const component = await getMainComponentOfInstanceAsync(instance)
+ *
+ * if (component && hasBooleanProperties(component)) addBooleanStates(component)
  */
 const hasBooleanProperties = (node: ComponentNode | ComponentSetNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     return Object.values(node.componentPropertyDefinitions).some((property) => property.type === 'BOOLEAN')
   } catch (error) {

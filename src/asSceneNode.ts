@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * Narrows a node from the API to a `SceneNode`, or gives `null`.
  *
@@ -17,7 +19,7 @@
  * if (!node) return { status: 'empty' }
  */
 const asSceneNode = (node: BaseNode | null | undefined): SceneNode | null => {
-  if (!node) {
+  if (!node || !isNodeAlive(node)) {
     return null
   }
 

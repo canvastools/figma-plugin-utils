@@ -1,21 +1,100 @@
 name: Release
 
-# A pull request to main: the checks only, so a missed version bump shows before the merge.
-# A push to main: the checks, then the GitHub Release and the npm publish.
-# Each push to main must carry a new version. A push without one fails the run.
+# A pull request to main: the checks only.
+# A push to main: the checks. Then the GitHub Release and the npm publish, when npm does not have the version yet.
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
-  workflow_dispatch:
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
+env:
+  # The commit of frontend-rulekeeper 1.0.1
+  RULEKEEPER_REF: fa339275e7c9b97ece51c84e80407bcbea7d809e
+
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+      version: ${{ steps.version.outputs.version }}
+      is_new: ${{ steps.version.outputs.is_new }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` fails when package-lock.json does not match package.json.
+      - run: npm ci
+
+      - run: npm run format:check
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+      - run: npm run build
+
+      # Each file of `exports` exists and imports, and `npm pack` holds no source files.
+      - name: Check the package
+        run: node scripts/check-package.mjs
+
+      # After the other steps: Prettier and ESLint do not read the folder of the plugin.
+      - name: Get frontend-rulekeeper
+        uses: actions/checkout@v4
+        with:
+          repository: alexssh/frontend-rulekeeper
+          ref: ${{ env.RULEKEEPER_REF }}
+          path: .rulekeeper
+          persist-credentials: false
+
+      - name: Check the rules and the links
+        run: node .rulekeeper/scripts/rules-check.mjs
+
+      # An error other than E404 stops the run: npm did not answer, so the state of the version is not known.
+      - name: Find out if the version is new
+        id: version
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version > /dev/null 2> npm-error.txt; then
+            IS_NEW=false
+            echo "npm has $NAME@$VERSION. This run publishes nothing."
+          elif grep -q E404 npm-error.txt; then
+            IS_NEW=true
+            echo "npm does not have $NAME@$VERSION. The push to main publishes it."
+          else
+            cat npm-error.txt
+            exit 1
+          fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "is_new=$IS_NEW" >> "$GITHUB_OUTPUT"
+
+      # A new version is higher than each version on npm, and no changes stay under `### Unpublished`.
+      - name: Check the version
+        run: node scripts/check-version.mjs
+
+      # It fails when CHANGELOG.md has no changes for the version, so a pull request shows it before the merge.
+      - name: Check the release notes
+        if: steps.version.outputs.is_new == 'true'
+        run: node .rulekeeper/scripts/version.mjs notes "${{ steps.version.outputs.version }}"
+
   release:
+    needs: checks
+    if: github.event_name == 'push' && needs.checks.outputs.is_new == 'true'
     runs-on: ubuntu-latest
 
     permissions:
@@ -25,7 +104,8 @@ jobs:
       id-token: write
 
     env:
-      PUBLISH: ${{ github.event_name != 'pull_request' }}
+      NAME: ${{ needs.checks.outputs.name }}
+      VERSION: ${{ needs.checks.outputs.version }}
 
     steps:
       - uses: actions/checkout@v4
@@ -39,41 +119,26 @@ jobs:
       - name: Update npm
         run: npm install -g npm@latest
 
-      # Version higher than on npm, package-lock.json in sync, a CHANGELOG section, no `### Unpublished` left.
-      # Fails first, before the install and the build.
-      - name: Check the release
-        run: node scripts/check-release.mjs
+      - run: npm ci
 
-      - name: Read version
-        id: version
-        run: |
-          echo "name=$(node -p "require('./package.json').name")" >> "$GITHUB_OUTPUT"
-          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - run: npm run build
 
-      # `npm ci` fails when package-lock.json does not match package.json.
-      - name: Install dependencies
-        run: npm ci
-
-      # Format check, lint, typecheck, build: the same command as on a local machine.
-      - name: Build
-        run: npm run prod
-
-      # Each file of `exports` exists and imports, and `npm pack` holds no source files —
-      # before the version is burned on npm.
-      - name: Verify the package contents
-        run: node scripts/check-package.mjs
+      - name: Get frontend-rulekeeper
+        uses: actions/checkout@v4
+        with:
+          repository: alexssh/frontend-rulekeeper
+          ref: ${{ env.RULEKEEPER_REF }}
+          path: .rulekeeper
+          persist-credentials: false
 
       - name: Write the release notes
-        run: node scripts/changelog-section.mjs "${{ steps.version.outputs.version }}" > RELEASE_NOTES.md
+        run: node .rulekeeper/scripts/version.mjs notes "$VERSION" > RELEASE_NOTES.md
 
       # Before the publish: a failed publish leaves a release that a re-run of the job completes.
       # A re-run finds the release and does not create it again.
       - name: Create the GitHub Release
-        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NAME: ${{ steps.version.outputs.name }}
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             echo "The release v$VERSION exists. It is not created again."
@@ -87,9 +152,7 @@ jobs:
             "$NAME-$VERSION-dist.tar.gz"
 
       - name: Publish to npm
-        if: env.PUBLISH == 'true'
         run: npm publish --access public
 
       - name: Summary
-        if: env.PUBLISH == 'true'
-        run: echo "## ✅ Published ${{ steps.version.outputs.name }}@${{ steps.version.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "## ✅ Published $NAME@$VERSION" >> "$GITHUB_STEP_SUMMARY"

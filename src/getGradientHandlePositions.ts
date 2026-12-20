@@ -36,12 +36,14 @@ const GRADIENT_POINTS: Record<'linear' | 'centered', [number, number][]> = {
  */
 const getGradientHandlePositions = (paint: GradientPaint): [Vector, Vector, Vector] => {
   const [[a, b, c], [d, e, f]] = paint.gradientTransform
-  const det = a * e - b * d
+  const determinant = a * e - b * d
 
   const points = GRADIENT_POINTS[paint.type === 'GRADIENT_LINEAR' ? 'linear' : 'centered']
 
   const [start, end, width] = points.map(([x, y]) =>
-    det === 0 ? { x, y } : { x: (e * (x - c) - b * (y - f)) / det, y: (a * (y - f) - d * (x - c)) / det },
+    determinant === 0
+      ? { x, y }
+      : { x: (e * (x - c) - b * (y - f)) / determinant, y: (a * (y - f) - d * (x - c)) / determinant },
   )
 
   return [start, end, width]

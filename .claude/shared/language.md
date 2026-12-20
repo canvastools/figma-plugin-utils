@@ -1,26 +1,22 @@
----
-paths:
-  - 'src/**/*.ts'
-  - '*.md'
-  - '.claude/**/*.md'
----
-
 # Language
 
-These conventions apply to each JSDoc in `src`, to `README.md`, to each file in `docs`, `CHANGELOG.md` and to each file in `.claude`.
+These conventions apply to each JSDoc of the project, and to each file in `.claude` and `docs`.
 
 The language is English in the style of ASD-STE100 (Simplified Technical English), with American spelling.
 The American spelling also applies to each comment in the code.
-`npm run lint` checks the JSDoc, `docs` and `.claude` with `scripts/lint-docs.mjs`. It does not read `README.md` and `CHANGELOG.md`.
+Another language replaces English when `.claude/rules/exceptions.md` names it.
+The messages of the commits and the pull requests are also in English. The limits of this file do not apply to them.
+The check of the documents, when the project has one, checks the rules that a script can decide.
 
 ## Words
 
 - Use one word for one concept. Do not use a synonym.
 - Use a word in one part of speech and in one meaning: `close` is the verb, not "near".
+- Use the words of the glossary of the project. It is the table in `.claude/references/glossary.md`, when the project has one.
 - Use a technical name when it is in one of these categories:
-  - a name from the code: a helper, a class, a type, a property, a value, a file;
-  - a term of the platform: TypeScript, Figma, the Plugin API, the node types of Figma.
-- Use a technical verb when the platform defines the action: `import`, `export`, `return`, `throw`, `resolve`, `walk`.
+  - a name from the code: a component, a hook, a function, a class, a type, a property, a file;
+  - a term of the platform: a language, a framework, a tool, a browser, an API.
+- Use a technical verb when the platform defines the action: `render`, `import`, `export`, `return`, `throw`, `resolve`, `send`, `push`.
 
 ## Sentences
 
@@ -51,4 +47,4 @@ The American spelling also applies to each comment in the code.
 - Write a set of facts as a list when each fact stands alone. The limits of a description apply to each item.
 - Write a warning before the instruction that it applies to. Start it with `Caution:` and write it as a command.
 - Write a complex list of values as a vertical list.
-- Write a name from the code as code: `` `getPageOfNode` ``, `` `PageNode` ``, `` `null` ``.
+- Write a name from the code as code: `` `useSettings` ``, `` `src/utils` ``, `` `isOpen: true` ``.

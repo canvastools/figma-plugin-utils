@@ -1,9 +1,9 @@
 import { ALPHABET } from './fractionalAlphabet'
 
 /* A character outside the alphabet sorts by its char code, so old data still gets a stable order */
-const compareFractionalPositions = (a: string, b: string): number => {
-  const left = a.trim().toLowerCase()
-  const right = b.trim().toLowerCase()
+const compareFractionalPositions = (leftPosition: string, rightPosition: string): number => {
+  const left = leftPosition.trim().toLowerCase()
+  const right = rightPosition.trim().toLowerCase()
 
   const maxLength = Math.max(left.length, right.length)
 
@@ -29,8 +29,11 @@ const compareFractionalPositions = (a: string, b: string): number => {
  * Sorts a list by `position`. A map or a record does not keep an order.
  *
  * - Sort the values of a map or a record with this function before you show them.
+ *
+ * @example
+ * const items = sortPositions([...itemById.values()])
  */
 const sortPositions = <T extends { position: string }>(items: ReadonlyArray<T>): T[] =>
-  [...items].sort((a, b) => compareFractionalPositions(a.position, b.position))
+  [...items].sort((left, right) => compareFractionalPositions(left.position, right.position))
 
 export { sortPositions }

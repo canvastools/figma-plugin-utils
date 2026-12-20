@@ -1,5 +1,7 @@
 import type { TColor, THsb } from './colorTypes'
 
+import { clampToUnit } from './clampToUnit'
+
 /**
  * A color in 0–1 as HSB: the hue in degrees, the saturation and the brightness in 0–1.
  *
@@ -22,7 +24,7 @@ const colorToHsb = (color: TColor): THsb => {
     else h = 60 * ((r - g) / delta + 4)
   }
 
-  return { h, s: max === 0 ? 0 : delta / max, b: max, a: Math.min(Math.max(color.a, 0), 1) }
+  return { h, s: max === 0 ? 0 : delta / max, b: max, a: clampToUnit(color.a) }
 }
 
 export { colorToHsb }

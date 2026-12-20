@@ -1,3 +1,4 @@
+import { isNodeAlive } from './isNodeAlive'
 import { isRemoteNode } from './isRemoteNode'
 
 /**
@@ -19,7 +20,7 @@ import { isRemoteNode } from './isRemoteNode'
  * setRelaunchCommand(figma.root, 'run', 'Open the plugin')
  */
 const setRelaunchCommand = (node: BaseNode, command: string, description = ''): boolean => {
-  if (isRemoteNode(node)) {
+  if (!isNodeAlive(node) || isRemoteNode(node)) {
     return false
   }
 

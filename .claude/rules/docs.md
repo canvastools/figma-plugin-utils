@@ -8,17 +8,19 @@ paths:
 
 # Documentation
 
+How to write the JSDoc, the README, the files of `docs/` and the changelog of the package.
+
 The JSDoc is the documentation of a helper. It goes into the `.d.ts` files, so the code that uses the package reads it.
 `README.md` is short: what the package is, an example and the list of the files of `docs/`.
+The conventions of `language.md` apply to `README.md` too.
 
-The language conventions are in `language.md`.
+The general rules are in [`documentation.md`](../shared/documentation.md) and [`language.md`](../shared/language.md). This file has only what differs or comes on top.
 
 ## What gets a JSDoc
 
 - Each exported helper, class and method.
 - Each property of an options type.
-- Each property of an exported type, with `/** */`. A comment with `/* */` does not go into the `.d.ts` files.
-- A type of options needs no JSDoc of its own. The JSDoc is on each property.
+- Write the JSDoc of a property with `/** */`. A comment with `/* */` does not go into the `.d.ts` files.
 
 ## Helper
 
@@ -29,7 +31,6 @@ The JSDoc of a helper has three sections, in this order:
 3. The examples: one `@example` for each instruction that changes the code. An instruction that shows its code needs no example.
 
 - Write the safe answer of the helper in the description: `false`, `null` or an empty list.
-- Start the code of each example with a comment that names its case, when there are two or more.
 - Start a paragraph with a bold sentence when the paragraph gives the main reason of the helper.
 
 ## The files of `docs`
@@ -46,23 +47,15 @@ It must use the package from `docs/` and the JSDoc alone. `docs/usage.md` is the
 - Write each rule from the side of the project: what the project writes in its own code.
 - Add each new file to the table `Read before a task` in `docs/usage.md`.
 - Change `docs/` in the same change that makes it false.
+- Add a row to the table of its group in `docs/helpers.md` for each new helper. Write one or two description sentences in the row.
 
 ## Property and parameter
 
-- Write one or two description sentences for a property.
-- Do not write the type. TypeScript gives it.
 - Write a default that the signature does not show. Examples: a default of a destructured option, a default that the helper computes at run time.
 - Set the default value in the parameters of the function.
-- Write `@param` only when the name and the type do not explain the parameter.
 
 ## CHANGELOG
 
-- Add a row to the table of its group in `docs/helpers.md` for each new helper. Write one description sentence in the row.
-- Add a line to `CHANGELOG.md` under `### Unpublished`, in the group `Added`, `Changed`, `Removed` or `Fixed`.
-- Add the heading `### Unpublished` at the top of `CHANGELOG.md` when it does not exist.
-- Do not add a version heading. `npm run version:bump` renames `### Unpublished` to the version before the release.
+The general rules are in the section `Changelog` of [`release.md`](../shared/release.md).
 
-## Comment in the code
-
-- Write a comment for the reason of the code, not for the action of the code.
-- Remove a comment that repeats the code.
+- Put each line of `### Unpublished` in the group `Added`, `Changed`, `Removed` or `Fixed`.

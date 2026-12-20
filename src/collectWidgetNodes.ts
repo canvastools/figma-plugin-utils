@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 export type TCollectWidgetNodesOptions = {
   /** The id of the widget whose nodes the helper collects. */
   widgetId?: string
@@ -32,6 +34,8 @@ const collectWidgetNodes = (pages: readonly PageNode[], options: TCollectWidgetN
   const excluded = excludeIds?.length ? new Set(excludeIds) : null
 
   return pages.flatMap((page): WidgetNode[] => {
+    if (!isNodeAlive(page)) return []
+
     try {
       const nodes = page.findWidgetNodesByWidgetId(widgetId)
 

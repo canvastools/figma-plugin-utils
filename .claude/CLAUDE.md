@@ -1,57 +1,105 @@
 # figma-plugin-utils
 
-What the package is and its conventions are in `docs/`. Read `docs/usage.md` before a change.
+Helpers for the Figma node tree, the colors, the variables and the storage of a plugin. Figma plugins and widgets use the package from npm or from the same pnpm workspace.
+It is built with TypeScript and Vite and has no runtime dependencies.
 
-## Work with the user
+## Structure
 
-- Answer in the language of the user. Write the files in English by `rules/language.md`.
-- Ask the user when a point of the task is not clear. Do not start the work while a question is open.
-- Do not select an interpretation for the user.
-- Ask the user when an instruction of the user breaks a rule of this package. Tell the user the rule, and do not select a way for the user.
-- Show the plan to the user before you change a file. Start the changes after the user agrees.
-- Ask before a command that writes a file in git outside the task, for example a build into `dist/`.
-- Do not commit, push or publish. The user does these actions.
-- Start a report with the result in one sentence.
-- Write only that sentence when the work finds no problems, each check passes and `Not verified` is empty.
-- Keep a `Not verified` section in each other report, also when it is empty.
-- Put a check that did not run in `Not verified`. Do not report it as passed.
-- Name a place as `file:line`.
+- `src/index.ts`: the entry for the plugin sandbox. It exports each helper.
+- `src/ui.ts`: the entry `figma-plugin-utils/ui`. It exports only the helpers that do not use the Figma API.
+- `docs/`: the documentation for the projects. It goes in the package.
+- `scripts/`: the checks of the package and of the version for CI, and the update of `package-lock.json`.
 
 ## Commands
 
+### Development
+
+Commands that do not stop. Start one only when the task needs it.
+
 ```bash
-npm run build       # vite build → dist/
-npm run prod        # format check + lint + typecheck + build
-npm run release:check  # check-release, prod, then check-package; see PUBLICATION.md
-npm run version:bump -- patch | minor | major | x.y.z
+npm run watch           # vite build --watch. It writes dist/
+```
+
+### Checks
+
+Run them after each change. They change no file in git.
+
+```bash
 npm run typecheck
-npm run lint        # ESLint, the language check and the link check of the Markdown files
-npm run format      # writes the files
+npm run lint
 npm run format:check
 ```
 
-The release and the publication are in `PUBLICATION.md`.
+### Fixes
 
-## Code
+They write the source files. Run one on the files of the task when a check fails.
 
-- One helper in one file of `src/`, named as the helper: `getPageOfNode.ts` exports `getPageOfNode`.
-- Export each helper from `src/index.ts`, types with `export type`.
-- Export a helper from `src/ui.ts` too when it does not use `figma` or the global types of Figma.
-- A helper is an arrow function, a store is a class. `export { name }` at the end of the file.
-- Names: `TName` for a type, `…Async` for a function that returns a promise.
-  An adapter member that can be sync or async keeps its plain name: `read`, `write`.
-- Export a type at its declaration: `export type TName = …`.
-- Put a type that two or more files use in `<group>Types.ts`, for example `colorTypes.ts`. The options type of a helper stays in the file of the helper.
-- Declare the options of a helper as an exported type `T<Helper>Options`, not inline.
-- Import a type of Figma from `@figma/plugin-typings/plugin-api-standalone` in a file that `src/ui.ts` exports. Use the global types in the other files.
-- Derive a type from a type of Figma: `Pick`, an indexed access, `Extract`, `Parameters`. Do not copy its shape.
-- Check a list of the values of a Figma union with `satisfies Record<TUnion, …>`. Then a new value of `@figma/plugin-typings` stops the build.
-- Log a caught error as `console.log('Error in <name>() :', error)`.
-- No semicolons, single quotes, a comma after the last item, print width 128 (`.prettierrc`).
-- The package knows nothing of a project that uses it. No names, paths or rules of a project in the code or the docs.
+```bash
+npm run format
+npm run lint:fix
+```
 
-## Docs
+### Build
 
-- Follow `rules/language.md` (ASD-STE100) and `rules/docs.md`.
-- Search the JSDoc, `docs/` and `README.md` before you write. Do not write the same fact in two places.
-- Change the docs in the same change as the code.
+They write `dist/`. It is not in git. The other projects of the workspace read it, so build after a change that they need.
+
+```bash
+npm run build
+npm run prod            # format check, lint, typecheck, then build
+```
+
+### Dependencies
+
+Run it after a change of `dependencies` or `devDependencies`, and commit the new `package-lock.json`. CI fails without it.
+
+```bash
+npm run lockfile        # writes package-lock.json for CI. A new version does not need it
+```
+
+### Release
+
+Set a version only by the steps of [`release.md`](shared/release.md). The merge of a new version into `main` publishes it: see [`rules/release.md`](rules/release.md).
+
+Set the version with the skill `frontend-rulekeeper:project-version`. Without the plugin, do these steps by hand:
+
+1. Rename `### Unpublished` in `CHANGELOG.md` to `### Version <version>`.
+2. Set the version in `package.json` and in `package-lock.json`.
+
+## CI
+
+GitHub Actions runs [`release.yml`](../.github/workflows/release.yml).
+
+| When                       | What CI does                                                                                                            |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Pull request into `main`   | The group `Checks`, the build, `scripts/check-package.mjs`, `scripts/check-version.mjs`, the `rules-check.mjs` of the plugin, the notes of a new version |
+| Merge into the main branch | The same checks. Then, only for a version that npm does not have: the tag, the GitHub release and the publish on npm     |
+
+## Documents
+
+### Shared rules
+
+The general rules of the work. The section `Shared rules and exceptions` of `knowledge.md` says how to change them.
+
+- @shared/work-with-user.md - how to agree on a plan, how to report and how to work for another agent. It prevents work on a wrong guess.
+- @shared/workflow.md - the steps of a change: the branch, the commit and the push. It shows which steps need a permission of the user.
+- [Pull request](shared/pull-request.md) - the review, the pull request, CI and the merge. Read it before each of these steps, because Claude does not load it.
+- [Release](shared/release.md) - the version, the changelog and the publish. Read it before a step with one of them, because Claude does not load it.
+- @shared/language.md - the language of the docs and of the JSDoc. It keeps the texts short and equal in style.
+- @shared/code-style.md - how to write code that a person understands on the first read. It sets clear code before short code.
+- @shared/documentation.md - what gets a JSDoc and how to write it. The reader then gets the fact at the point of use.
+- @shared/knowledge.md - where each fact goes. It prevents two copies that disagree.
+
+### Project rules
+
+- [Rules](rules/index.md) - the features and the areas of the project, one file for each. Read the file of a feature before work on it or a review of it. Claude loads this list without an import.
+- [Exceptions](rules/exceptions.md) - the cases where a rule does not apply. An exception is stronger than each other rule.
+- [Gaps](rules/gaps.md) - what is wrong, not measured or not built. Read it when you plan work, because Claude does not load it.
+
+### More documents
+
+- @references/glossary.md - the words of the project. They keep one word for one concept in the code and in the texts.
+
+The documentation for the projects. Read the file before you change that part:
+
+- @../docs/usage.md - what the package gives and the conventions of all helpers. Each change of a helper follows them.
+- [Helpers](../docs/helpers.md): the index of the helpers, in groups.

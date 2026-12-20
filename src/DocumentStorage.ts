@@ -1,5 +1,6 @@
 import type { TStorageAdapter, TStorageErrorHandler, TStoreOptions, TVersionedData } from './storageTypes'
 
+import { createVersionedDefaults } from './createVersionedDefaults'
 import { initStorageAsync } from './initStorageAsync'
 import { pluginDataAdapter } from './pluginDataAdapter'
 import { reportStorageError } from './reportStorageError'
@@ -35,7 +36,7 @@ class DocumentStorage<T extends TVersionedData> {
     this.version = version
     this.defaults = defaults
     this.onError = onError
-    this.data = { ...defaults, lastUsedVersion: version }
+    this.data = createVersionedDefaults(defaults, version)
   }
 
   /** Loads the stored value into `data`, with the migration of `initStorageAsync`. */
@@ -43,7 +44,12 @@ class DocumentStorage<T extends TVersionedData> {
     const documentNode = figma.currentPage?.parent
 
     if (!documentNode) {
-      reportStorageError('DocumentStorage.initAsync()', 'unavailable', new Error('No document node'), this.onError)
+      reportStorageError({
+        source: 'DocumentStorage.initAsync()',
+        kind: 'unavailable',
+        error: new Error('No document node'),
+        onError: this.onError,
+      })
 
       return this
     }
@@ -63,12 +69,12 @@ class DocumentStorage<T extends TVersionedData> {
   /** Stores `data`. `false` when the store is not initialized or Figma refused the write. */
   async writeAsync(): Promise<boolean> {
     if (!this.adapter) {
-      reportStorageError(
-        'DocumentStorage.writeAsync()',
-        'unavailable',
-        new Error('Call initAsync() before writeAsync()'),
-        this.onError,
-      )
+      reportStorageError({
+        source: 'DocumentStorage.writeAsync()',
+        kind: 'unavailable',
+        error: new Error('Call initAsync() before writeAsync()'),
+        onError: this.onError,
+      })
 
       return false
     }

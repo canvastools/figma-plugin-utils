@@ -1,4 +1,4 @@
-/** The result of one import: `empty` for no such component, `failed` for a request that failed. */
+/** The result of one import: `failed` when Figma rejected a call, `empty` when both calls gave no node. */
 export type TImportByKeyOutcome =
   { status: 'found'; node: ComponentNode | ComponentSetNode } | { status: 'empty' } | { status: 'failed'; message: string }
 
@@ -19,9 +19,9 @@ export type TImportComponentOrSetByKeyOptions = {
  * The second call costs nothing when the first call answers, and that is the usual result.
  *
  * Figma rejects an import for "no published component with that key" and for "the request failed". It does not say which.
- * So a rejection shows only that the key did not work now. It does not show that the component is gone.
+ * So a rejection shows only that the key did not work now. It does not show that the component does not exist.
  *
- * The caller tells the two cases apart. So `empty` and `failed` are separate results, not one `null`.
+ * A key with no published component usually gives `failed`. `empty` means that both calls ended with no node and no rejection.
  * `failed` holds the first rejection: the second call fails for its own reasons.
  *
  * A local component that is not published has a key, but an import by that key fails.
@@ -46,7 +46,11 @@ const importComponentOrSetByKeyAsync = async (
   let failureMessage: string | undefined
 
   for (const importAsync of imports) {
-    options.onApiCall?.()
+    try {
+      options.onApiCall?.()
+    } catch (error) {
+      console.log('Error in onApiCall() :', error)
+    }
 
     try {
       const node = await importAsync()

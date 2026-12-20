@@ -1,4 +1,5 @@
 import { isLayerVisible } from './isLayerVisible'
+import { isNodeAlive } from './isNodeAlive'
 
 /**
  * Whether a node is really on the canvas: its own flag and each frame above it, up to the page.
@@ -9,7 +10,7 @@ import { isLayerVisible } from './isLayerVisible'
  *
  * A layer that a property turns off does not count as shown: this helper is about the canvas.
  * A page and the document have no `visible`, and the walk ends at them.
- * A dead handle gives `false`: the safe end of the type, and the correct answer for a deleted node.
+ * A deleted node gives `false`: the safe end of the type, and the correct answer.
  *
  * It walks the ancestors at each call. In a walk that already skips hidden branches, `isLayerVisible` on each node costs less.
  *
@@ -17,6 +18,10 @@ import { isLayerVisible } from './isLayerVisible'
  * const pointedAt = figma.currentPage.selection.filter(isNodeShown)
  */
 const isNodeShown = (node: BaseNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     let current: BaseNode | null = node
 

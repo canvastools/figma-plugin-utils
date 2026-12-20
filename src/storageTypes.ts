@@ -4,16 +4,16 @@ export type TVersionedData = { lastUsedVersion: number }
 /**
  * The type of a store failure, for the caller that tells the user.
  *
- * - `corrupt`: the stored value is not an object with `lastUsedVersion`.
+ * - `corrupt`: the stored value is not JSON, or it is not an object with `lastUsedVersion`.
  * - `quota`: Figma refused the write because the storage is full.
  * - `write`: the write failed for another reason.
- * - `unavailable`: the store cannot reach the storage, for example before the document node exists.
+ * - `unavailable`: the store cannot reach the storage, for example before the document node exists or after a failed read.
  */
 export type TStorageErrorKind = 'corrupt' | 'quota' | 'write' | 'unavailable'
 
 /**
  * The handler that a store calls when it cannot read or write.
- * The store logged the error and returned its safe answer before the call. The project shows its toast here.
+ * The store logs the error before the call and returns its safe answer after it. The project shows its toast here.
  */
 export type TStorageErrorHandler = (kind: TStorageErrorKind, error: unknown) => void
 
@@ -34,7 +34,7 @@ export type TInitStorageOptions<T extends TVersionedData> = {
   version: number
   /** The shape that the store writes on a first run and merges in for an absent key. */
   defaults: T
-  /** The store calls it for a failed read and for a corrupt value. The call still returns the defaults. */
+  /** The store calls it for a failed read, a failed write and a corrupt value. The call still returns the data. */
   onError?: TStorageErrorHandler
 } & TStorageAdapter<T>
 
@@ -45,7 +45,7 @@ export type TStoreOptions<T extends TVersionedData> = {
   version: number
   /** The shape that the store writes on a first run and merges in for an absent key. */
   defaults: T
-  /** The store calls it for a failed read or write, after the log. */
+  /** The store calls it for a failed read, a failed write and a corrupt value, after the log. */
   onError?: TStorageErrorHandler
 }
 
@@ -54,7 +54,7 @@ export type TNodeStoreOptions = {
   key: string
   /** The store writes it into each entry as `lastUsedVersion`. */
   version: number
-  /** The store calls it for a failed write, after the log. */
+  /** The store calls it for a failed write and for data that is not JSON, after the log. */
   onError?: TStorageErrorHandler
 }
 

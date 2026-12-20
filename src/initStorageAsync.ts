@@ -1,5 +1,6 @@
 import type { TInitStorageOptions, TVersionedData } from './storageTypes'
 
+import { createVersionedDefaults } from './createVersionedDefaults'
 import { reportStorageError } from './reportStorageError'
 
 /**
@@ -14,44 +15,53 @@ import { reportStorageError } from './reportStorageError'
  * - A value that is not an object with `lastUsedVersion`: it reports `corrupt` and starts again from the defaults.
  *   A store that refuses such a value at each launch gives the user a plugin that does not open.
  *
- * A stored value always wins over a default. Nothing throws: a failed read is a first run.
+ * A stored value always wins over a default.
+ *
+ * Nothing throws. When `read` throws, the result is the defaults, and the helper writes nothing: the stored data stays.
+ * When `write` throws, the result is the data that the helper did not store.
  *
  * @example
  * const data = await initStorageAsync({
  *   version: config.version,
  *   defaults: { lastUsedVersion: config.version, theme: 'light' },
- *   ...clientStorageAdapter<TClientData>('my-plugin'),
+ *   ...pluginDataAdapter<TDocumentData>(figma.root, 'my-plugin'),
  * })
  */
 const initStorageAsync = async <T extends TVersionedData>(options: TInitStorageOptions<T>): Promise<T> => {
   const { version, defaults, read, write, onError } = options
 
-  const fresh = (): T => ({ ...defaults, lastUsedVersion: version })
+  const writeSafelyAsync = async (data: T): Promise<void> => {
+    try {
+      await write(data)
+    } catch (error) {
+      reportStorageError({ source: 'initStorageAsync()', kind: 'write', error, onError })
+    }
+  }
 
   let existing: T | null
 
   try {
     existing = await read()
   } catch (error) {
-    reportStorageError('initStorageAsync()', 'unavailable', error, onError)
+    reportStorageError({ source: 'initStorageAsync()', kind: 'unavailable', error, onError })
 
-    return fresh()
+    return createVersionedDefaults(defaults, version)
   }
 
   if (existing == null) {
-    const data = fresh()
+    const data = createVersionedDefaults(defaults, version)
 
-    await write(data)
+    await writeSafelyAsync(data)
 
     return data
   }
 
   if (typeof existing !== 'object' || typeof (existing as Partial<TVersionedData>).lastUsedVersion !== 'number') {
-    reportStorageError('initStorageAsync()', 'corrupt', existing, onError)
+    reportStorageError({ source: 'initStorageAsync()', kind: 'corrupt', error: existing, onError })
 
-    const data = fresh()
+    const data = createVersionedDefaults(defaults, version)
 
-    await write(data)
+    await writeSafelyAsync(data)
 
     return data
   }
@@ -66,14 +76,14 @@ const initStorageAsync = async <T extends TVersionedData>(options: TInitStorageO
 
     const backfilled = { ...defaults, ...stored }
 
-    await write(backfilled)
+    await writeSafelyAsync(backfilled)
 
     return backfilled
   }
 
   const migrated = { ...defaults, ...existing, lastUsedVersion: version }
 
-  await write(migrated)
+  await writeSafelyAsync(migrated)
 
   return migrated
 }

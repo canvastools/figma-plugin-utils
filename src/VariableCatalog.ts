@@ -34,6 +34,9 @@ const ALL_STYLE_TYPES = (Object.keys(STYLE_TYPES_OF_CATALOG) as StyleType[]).fil
 /** The catalog does not read `EASING` and `TIMING` variables. */
 const ALL_VARIABLE_TYPES: VariableResolvedDataType[] = ['COLOR', 'FLOAT', 'STRING', 'BOOLEAN']
 
+/** The default of `publishEvery`. */
+const PUBLISH_INTERVAL_IN_MS = 250
+
 export type TVariableCatalogOptions = {
   /**
    * The types of the styles in the list. Without it, each type that `TCatalogStyle` has.
@@ -55,7 +58,7 @@ export type TScanCatalogOptions = {
 }
 
 // The sandbox has no `AbortController`. A read checks this flag between two calls of the API.
-type TRun = { aborted: boolean }
+type TRun = { isAborted: boolean }
 
 /**
  * The variables and the styles that a list of the UI offers.
@@ -107,7 +110,7 @@ class VariableCatalog {
   private publishedAt = 0
   private isScanFailed = false
 
-  constructor({ styles = ALL_STYLE_TYPES, onChange, publishEvery = 250 }: TVariableCatalogOptions = {}) {
+  constructor({ styles = ALL_STYLE_TYPES, onChange, publishEvery = PUBLISH_INTERVAL_IN_MS }: TVariableCatalogOptions = {}) {
     this.styleTypes = styles
     this.onChange = onChange
     this.publishEvery = publishEvery
@@ -135,7 +138,7 @@ class VariableCatalog {
     }
 
     this.libraryCollections = await getLibraryVariableCollectionsAsync()
-    this.forgetLibrariesBut(this.libraryNames())
+    this.forgetLibrariesBut(this.getLibraryNames())
     this.publish()
 
     return this.data
@@ -153,7 +156,7 @@ class VariableCatalog {
       return this.data
     }
 
-    const run: TRun = { aborted: false }
+    const run: TRun = { isAborted: false }
     this.runs.set(library, run)
     this.publish()
     void this.readLibraryAsync(library, types, run)
@@ -181,11 +184,11 @@ class VariableCatalog {
 
   private cancel(library: string) {
     const run = this.runs.get(library)
-    if (run) run.aborted = true
+    if (run) run.isAborted = true
     this.runs.delete(library)
   }
 
-  private libraryNames(): string[] {
+  private getLibraryNames(): string[] {
     return [...new Set(this.libraryCollections.map((collection) => collection.libraryName))].sort((left, right) =>
       left.localeCompare(right),
     )
@@ -201,7 +204,7 @@ class VariableCatalog {
   }
 
   private build(): TCatalogData {
-    const names = this.libraryNames()
+    const names = this.getLibraryNames()
     const libraries: TCatalogLibrary[] = names.map((name) => ({
       name,
       state: this.runs.has(name) ? 'loading' : 'idle',
@@ -222,7 +225,12 @@ class VariableCatalog {
   private publish() {
     this.data = this.build()
     this.publishedAt = Date.now()
-    this.onChange?.(this.data)
+
+    try {
+      this.onChange?.(this.data)
+    } catch (error) {
+      console.log('Error in onChange() :', error)
+    }
   }
 
   // A step of a read sends the data at most one time in `publishEvery` milliseconds.
@@ -284,14 +292,14 @@ class VariableCatalog {
   }
 
   private async readLocalStylesAsync(): Promise<TCatalogStyle[]> {
-    const has = (type: TCatalogStyleType) => this.styleTypes.includes(type)
+    const isWanted = (type: TCatalogStyleType) => this.styleTypes.includes(type)
     const [paints, texts, effects, grids] = await Promise.all([
-      has('PAINT') ? figma.getLocalPaintStylesAsync() : [],
-      has('TEXT') ? figma.getLocalTextStylesAsync() : [],
-      has('EFFECT') ? figma.getLocalEffectStylesAsync() : [],
-      has('GRID') ? figma.getLocalGridStylesAsync() : [],
+      isWanted('PAINT') ? figma.getLocalPaintStylesAsync() : [],
+      isWanted('TEXT') ? figma.getLocalTextStylesAsync() : [],
+      isWanted('EFFECT') ? figma.getLocalEffectStylesAsync() : [],
+      isWanted('GRID') ? figma.getLocalGridStylesAsync() : [],
     ])
-    const base = (style: BaseStyle) => ({
+    const toBaseRow = (style: BaseStyle) => ({
       kind: 'STYLE' as const,
       id: style.id,
       key: style.key,
@@ -300,14 +308,14 @@ class VariableCatalog {
     })
 
     return [
-      ...paints.map((style) => ({ ...base(style), type: 'PAINT' as const, value: style.paints })),
+      ...paints.map((style) => ({ ...toBaseRow(style), type: 'PAINT' as const, value: style.paints })),
       ...texts.map((style) => ({
-        ...base(style),
+        ...toBaseRow(style),
         type: 'TEXT' as const,
         value: { fontSize: style.fontSize, lineHeight: style.lineHeight },
       })),
-      ...effects.map((style) => ({ ...base(style), type: 'EFFECT' as const, value: style.effects })),
-      ...grids.map((style) => ({ ...base(style), type: 'GRID' as const, value: style.layoutGrids })),
+      ...effects.map((style) => ({ ...toBaseRow(style), type: 'EFFECT' as const, value: style.effects })),
+      ...grids.map((style) => ({ ...toBaseRow(style), type: 'GRID' as const, value: style.layoutGrids })),
     ]
   }
 
@@ -318,7 +326,7 @@ class VariableCatalog {
 
     for (const collection of this.libraryCollections.filter((item) => item.libraryName === library)) {
       const variables = await figma.teamLibrary.getVariablesInLibraryCollectionAsync(collection.key).catch(() => [])
-      if (run.aborted) return null
+      if (run.isAborted) return null
 
       variables.forEach((variable) => {
         const known = previous.get(variable.key)
@@ -359,13 +367,15 @@ class VariableCatalog {
 
         const variable = await figma.variables.importVariableByKeyAsync(row.key).catch(() => null)
         const value = variable ? await this.readValueAsync(variable, lookup) : null
-        if (run.aborted) return
+        if (run.isAborted) return
 
         rows[index] = { ...row, id: variable?.id ?? null, scopes: variable ? [...variable.scopes] : null, value }
         tried.add(row.key)
         this.libraryRows.set(library, [...rows])
         this.publishSoon()
       }
+    } catch (error) {
+      console.log('Error in VariableCatalog.readLibraryAsync() :', error)
     } finally {
       // Only the read that still owns the library tells how it ended.
       if (this.runs.get(library) === run) {

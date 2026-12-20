@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * The keys of the INSTANCE_SWAP properties that a component declares.
  *
@@ -6,7 +8,7 @@
  *
  * The result is an empty list when the component declares no swap properties.
  * It is also empty when the helper cannot read the definitions:
- * a dead node, a removed library.
+ * a deleted node, a removed library.
  * With no keys, no instance is a swap target. So both cases mean the same for the only use of the list.
  *
  * - Use it with `isInstanceSwapTarget` to tell a fixed layer from a variable place.
@@ -18,12 +20,16 @@
  * instances.filter((instance) => !isInstanceSwapTarget(instance, swapKeys))
  */
 const getKeysOfInstanceSwapProperties = (node: ComponentNode | ComponentSetNode): string[] => {
+  if (!isNodeAlive(node)) {
+    return []
+  }
+
   try {
     const ids: Set<string> = new Set<string>()
 
     for (const key in node.componentPropertyDefinitions) {
       if (node.componentPropertyDefinitions[key].type === 'INSTANCE_SWAP') {
-        ids.add(key as string)
+        ids.add(key)
       }
     }
 

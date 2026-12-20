@@ -13,7 +13,12 @@ import { toHexByte } from './toHexByte'
  *   A paint keeps its alpha in `opacity`, not in the color.
  *
  * @example
+ * // A color
  * colorToHexAlpha({ r: 0.592, g: 0.278, b: 1, a: 1 })   // '#9747FFFF'
+ *
+ * @example
+ * // A solid paint
+ * colorToHexAlpha(applyOpacity(paint.color, paint.opacity))
  */
 const colorToHexAlpha = (color: TColor): string => `${colorToHex(color)}${toHexByte(color.a)}`
 

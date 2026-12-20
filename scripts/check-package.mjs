@@ -1,5 +1,5 @@
 /**
- * Checks the built package before a release. `npm run release:check` runs it after the build. CI runs it after the build too.
+ * Checks the built package before a release. CI runs it after the build.
  *
  * It fails when:
  * - a file of `exports` does not exist;
@@ -19,17 +19,20 @@ const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),
 /** The files that a package never ships. */
 const FORBIDDEN = [/^src\//, /^fixtures\//, /^\.storybook\//, /^scripts\//, /\.stories\.[jt]sx?$/, /\.test\.[jt]sx?$/]
 
+/** The maximum number of files that an error names. */
+const MAX_LISTED_FILES = 5
+
 /** Each target of `exports` with its condition: `import`, `types`, or `default` for a plain string. */
-const exportTargets = (value, condition = 'default') => {
+const collectExportTargets = (value, condition = 'default') => {
   if (typeof value === 'string') return [{ condition, file: value.replace(/^\.\//, '') }]
   if (value === null || typeof value !== 'object') return []
-  return Object.entries(value).flatMap(([key, inner]) => exportTargets(inner, key.startsWith('.') ? condition : key))
+  return Object.entries(value).flatMap(([key, inner]) => collectExportTargets(inner, key.startsWith('.') ? condition : key))
 }
 
 const errors = []
 const warnings = []
 
-const targets = exportTargets(pkg.exports ?? {}).filter(({ file }) => file !== 'package.json')
+const targets = collectExportTargets(pkg.exports ?? {}).filter(({ file }) => file !== 'package.json')
 
 if (targets.length === 0) errors.push('package.json: "exports" has no files.')
 
@@ -68,7 +71,8 @@ for (const { file } of targets) {
 }
 
 const extra = [...packed].filter((file) => FORBIDDEN.some((pattern) => pattern.test(file)))
-if (extra.length > 0) errors.push(`npm pack: the package holds files of the source: ${extra.slice(0, 5).join(', ')}.`)
+if (extra.length > 0)
+  errors.push(`npm pack: the package holds files of the source: ${extra.slice(0, MAX_LISTED_FILES).join(', ')}.`)
 
 const workspaceDeps = Object.entries({ ...pkg.dependencies, ...pkg.peerDependencies })
   .filter(([, range]) => String(range).startsWith('workspace:'))

@@ -1,9 +1,10 @@
 import { isNodeAlive } from './isNodeAlive'
+import { MAX_ANCESTOR_STEPS } from './maxAncestorSteps'
 
 /**
  * The page of a node, or `null` when the node has no page.
  *
- * A remote component is on no page of this document, and its chain of ancestors ends at `null`. A removed node is the same.
+ * A remote component is on no page of this document, and its chain of ancestors ends at `null`. A deleted node is the same.
  * So `null` is a normal answer, not a failure. A walk of `parent` without a check stops at both.
  *
  * The parent of a main component is often a frame or a section, not the page.
@@ -19,7 +20,7 @@ const getPageOfNode = (node: BaseNode): PageNode | null => {
   try {
     let currentNode: BaseNode | null = node
 
-    for (let step = 0; step < 100 && currentNode; step++) {
+    for (let step = 0; step < MAX_ANCESTOR_STEPS && currentNode; step++) {
       if (!isNodeAlive(currentNode)) {
         return null
       }

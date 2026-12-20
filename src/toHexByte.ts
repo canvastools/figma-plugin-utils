@@ -1,3 +1,5 @@
+import { clampToUnit } from './clampToUnit'
+
 /**
  * One 0–1 channel as two upper case hex digits.
  *
@@ -7,7 +9,7 @@
  * The package does not export it: it is the shared half of the hex writers.
  */
 const toHexByte = (channel: number): string =>
-  Math.round(Math.min(Math.max(channel, 0), 1) * 255)
+  Math.round(clampToUnit(channel) * 255)
     .toString(16)
     .padStart(2, '0')
     .toUpperCase()

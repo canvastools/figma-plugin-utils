@@ -20,7 +20,7 @@ export type TCreateLoggerOptions = {
  * With a function, a logger that is off costs one check.
  *
  * The package knows nothing of the project, so the caller owns the switch: `isLogEnabled` reads the config of the project.
- * The logger logs a payload that throws as an error, and the code that logs continues. Nothing in this package throws.
+ * The logger logs an error of the payload or of the switch, and the code that logs continues. Nothing in this package throws.
  *
  * @example
  * const log = createLogger('selection', { isLogEnabled: () => config.debug })
@@ -30,12 +30,12 @@ export type TCreateLoggerOptions = {
 const createLogger =
   (scope: string, options: TCreateLoggerOptions = {}): TLogger =>
   (build) => {
-    if (options.isLogEnabled && !options.isLogEnabled()) return
-
     try {
+      if (options.isLogEnabled && !options.isLogEnabled()) return
+
       console.log(`[${scope}]`, build())
     } catch (error) {
-      console.log(`[${scope}] could not build the log payload:`, error)
+      console.log(`[${scope}] could not log:`, error)
     }
   }
 
