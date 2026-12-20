@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 export type TIsLayerVisibleOptions = {
   /** Whether a layer that a component property turns off counts as visible. */
   countPropertyBound?: boolean
@@ -21,6 +23,10 @@ export type TIsLayerVisibleOptions = {
  * isLayerVisible(layer, { countPropertyBound: true })  // plus what a property switches off
  */
 const isLayerVisible = (node: SceneNode, options: TIsLayerVisibleOptions = {}): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     if (node.visible) {
       return true

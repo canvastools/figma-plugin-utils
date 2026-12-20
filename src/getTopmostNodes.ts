@@ -19,7 +19,7 @@ import { isNodeAlive } from './isNodeAlive'
  * getTopmostNodes([frame1, frame2])   // [frame1]
  */
 const getTopmostNodes = (nodes: SceneNode[]): SceneNode[] => {
-  /* A deleted node throws on each read, so it must not reach the reads of `id` and `parent` */
+  /* A deleted node can throw on each read, so it must not reach the reads of `id` and `parent` */
   const aliveNodes = nodes.filter((node) => isNodeAlive(node))
   const nodeIds = new Set(aliveNodes.map((node) => node.id))
 

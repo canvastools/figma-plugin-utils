@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * Whether a component declares one or more BOOLEAN properties.
  *
@@ -15,6 +17,10 @@
  * if (component && hasBooleanProperties(component)) addBooleanStates(component)
  */
 const hasBooleanProperties = (node: ComponentNode | ComponentSetNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     return Object.values(node.componentPropertyDefinitions).some((property) => property.type === 'BOOLEAN')
   } catch (error) {

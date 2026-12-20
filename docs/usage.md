@@ -38,7 +38,8 @@ The package has two entries:
 1. Nothing throws. A helper that cannot answer returns the safe end of its type (`false`, `null`, an empty list).
    It logs an unexpected error. An expected refusal of Figma gives the safe answer with no log.
    A partial answer is better than a plugin that one bad node stops.
-2. A node is not always alive. A deleted node throws on each property read. Each helper that reads a node guards for it.
+2. A node is not always alive. A deleted node can throw on each property read. Each helper that reads a node guards for it.
+   A deleted node gives the safe answer with no log. Only a store reports a failed write to it.
 
 - Read the safe answer as a normal answer. Do not wrap a helper in `try`.
 - Give a walk helper a predicate for your rules. The package keeps the walk, and the project keeps the rules.

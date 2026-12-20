@@ -1,4 +1,5 @@
 import { hasInstanceAncestor } from './hasInstanceAncestor'
+import { isNodeAlive } from './isNodeAlive'
 
 /**
  * Removes each child of a node. The node itself stays.
@@ -20,6 +21,10 @@ import { hasInstanceAncestor } from './hasInstanceAncestor'
  * }
  */
 const clearChildren = (node: SceneNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     if (!('children' in node)) {
       return false

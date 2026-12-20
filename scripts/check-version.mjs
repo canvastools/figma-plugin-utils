@@ -15,13 +15,13 @@ const VERSION = /^(\d+)\.(\d+)\.(\d+)(?:-([\w.-]+))?$/
 
 const readText = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
 
-/** Negative when `a` is lower than `b`. A prerelease is lower than its release. */
-const compareVersions = (a, b) => {
-  const [, ...left] = VERSION.exec(a)
-  const [, ...right] = VERSION.exec(b)
+/** Negative when the left version is lower than the right version. A prerelease is lower than its release. */
+const compareVersions = (leftVersion, rightVersion) => {
+  const [, ...left] = VERSION.exec(leftVersion)
+  const [, ...right] = VERSION.exec(rightVersion)
 
-  for (let i = 0; i < 3; i++) {
-    const difference = Number(left[i]) - Number(right[i])
+  for (let index = 0; index < 3; index++) {
+    const difference = Number(left[index]) - Number(right[index])
     if (difference !== 0) return difference
   }
 

@@ -1,6 +1,7 @@
 import type { TPublishedRef } from './variableTypes'
 
 import { findVariableAsync } from './findVariableAsync'
+import { isNodeAlive } from './isNodeAlive'
 
 /**
  * Binds a property of a node to the variable of a reference, for example a row of `VariableCatalog`.
@@ -23,6 +24,8 @@ const bindVariableAsync = async (
   field: VariableBindableNodeField,
   ref: TPublishedRef | null,
 ): Promise<Variable | null> => {
+  if (!isNodeAlive(node)) return null
+
   try {
     if (ref === null) {
       node.setBoundVariable(field, null)
@@ -30,7 +33,10 @@ const bindVariableAsync = async (
     }
 
     const variable = await findVariableAsync(ref)
-    if (variable) node.setBoundVariable(field, variable)
+    /* The user can delete the node during the import */
+    if (!variable || !isNodeAlive(node)) return null
+
+    node.setBoundVariable(field, variable)
     return variable
   } catch (error) {
     console.log('Error in bindVariableAsync() :', error)

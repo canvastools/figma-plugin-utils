@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * The keys of the INSTANCE_SWAP properties that a component declares.
  *
@@ -18,6 +20,10 @@
  * instances.filter((instance) => !isInstanceSwapTarget(instance, swapKeys))
  */
 const getKeysOfInstanceSwapProperties = (node: ComponentNode | ComponentSetNode): string[] => {
+  if (!isNodeAlive(node)) {
+    return []
+  }
+
   try {
     const ids: Set<string> = new Set<string>()
 

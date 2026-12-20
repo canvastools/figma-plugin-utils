@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * The key of the BOOLEAN property that controls the visibility of a layer, or `null`.
  *
@@ -17,16 +19,21 @@
  * - Pass the key through `getPropertyName` before a user sees it.
  *
  * @example
- * // The booleans of the component
+ * // Whether one of the booleans of the component controls the layer
  * const key = getBooleanPropertyKey(layer)
  *
  * if (key && booleanKeys.includes(key)) { ... }
  *
  * @example
- * // A label for the user
+ * // The name of the boolean for the user
+ * const key = getBooleanPropertyKey(layer)
  * const label = key ? getPropertyName(key) : null
  */
 const getBooleanPropertyKey = (node: SceneNode): string | null => {
+  if (!isNodeAlive(node)) {
+    return null
+  }
+
   try {
     if (!('componentPropertyReferences' in node)) {
       return null

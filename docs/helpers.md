@@ -1,6 +1,6 @@
 # Helpers
 
-The index of the helpers of `figma-plugin-utils`, in groups. Each row names a helper and its answer in one sentence.
+The index of the helpers of `figma-plugin-utils`, in groups. Each row names a helper and its answer in one or two sentences.
 The rules, the edge cases and the examples of a helper are in its JSDoc.
 
 - Search this index before you write a helper on Figma nodes. The package can have it already.
@@ -22,7 +22,7 @@ The rules, the edge cases and the examples of a helper are in its JSDoc.
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `isComponentNode`, `isComponentSetNode`, `isFrameNode`, `isInstanceNode`, `isPageNode` | Type guards on `BaseNode`                                                          |
 | `isOneOfNodeType(node, typeList)`                                                      | Whether the node has one of the types                                              |
-| `isNodeAlive(node)`                                                                    | Whether the handle still points at a node. A deleted node throws on each read      |
+| `isNodeAlive(node)`                                                                    | Whether the handle still points at a node. A deleted node can throw on a read      |
 | `isRemoteNode(node)`                                                                   | Whether the node comes from a library                                              |
 | `isLayerVisible(node, options?)`                                                       | The flag of the layer. As an option, it counts the layers that a boolean turns off |
 | `isNodeShown(node)`                                                                    | The visibility along the whole chain of ancestors, up to the page                  |

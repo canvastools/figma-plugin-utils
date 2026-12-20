@@ -36,9 +36,12 @@ class NodeStorage<T> {
     this.onError = onError
   }
 
-  /** `null` when the node has no data under the key, the data is not readable, or the node is deleted. */
+  /**
+   * `null` when the node has no data under the key, the data is not readable, or the node is deleted.
+   * For data that is not readable, `onError` gets `corrupt`. `has`, `getVersion` and `isCurrent` read the node too.
+   */
   read(node: BaseNode): TNodeStoredData<T> | null {
-    return pluginDataAdapter<TNodeStoredData<T>>(node, this.key).read()
+    return pluginDataAdapter<TNodeStoredData<T>>(node, this.key, this.onError).read()
   }
 
   /** Writes `data` with the version stamp. Gives the stored value, or `null` when the write failed. */

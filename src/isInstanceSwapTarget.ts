@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * Whether an instance is the target of an INSTANCE_SWAP property.
  *
@@ -16,6 +18,10 @@
  * const fixedInstances = instances.filter((instance) => !isInstanceSwapTarget(instance, swapKeys))
  */
 const isInstanceSwapTarget = (instance: InstanceNode, swapKeys: string[]): boolean => {
+  if (!isNodeAlive(instance)) {
+    return false
+  }
+
   try {
     if (!swapKeys.length) {
       return false

@@ -15,4 +15,4 @@ The shared rules and the headings of `.claude` use "project" also for this repos
 | helper       | A function of the package that answers one question or does one action.     |                                      |
 | store        | A class that keeps data in a storage of Figma, for example `ClientStorage`. |                                      |
 | walk         | To visit the nodes of a tree in order. Also the name of one such visit.     |                                      |
-| deleted node | A node that does not exist now. A read of its properties throws.            | dead node, dead handle, removed node |
+| deleted node | A node that does not exist now. A read of its properties can throw.         | dead node, dead handle, removed node |

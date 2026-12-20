@@ -3,8 +3,9 @@
 ### Unpublished
 
 - Changed:
-  - `onError` of `DocumentStorage` and of `pluginDataAdapter` gets `corrupt` for a stored text that is not JSON
+  - `onError` of `DocumentStorage`, of `NodeStorage` and of `pluginDataAdapter` gets `corrupt` for a stored text that is not JSON
   - `getMainComponentOfInstanceAsync` does not log a library that is not available
+  - A deleted node gives the safe answer of a helper with no log. A store still reports a failed write to it
 
 - Fixed:
   - `ClientStorage` wrote the defaults over the stored data after a failed read. Now `initAsync` writes nothing, and `writeAsync` gives `false` until an `initAsync` reads the storage

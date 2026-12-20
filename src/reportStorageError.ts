@@ -1,6 +1,6 @@
 import type { TStorageErrorHandler, TStorageErrorKind } from './storageTypes'
 
-type TStorageErrorReport = {
+export type TReportStorageErrorOptions = {
   /** The method that failed, for the log line. */
   source: string
   kind: TStorageErrorKind
@@ -16,7 +16,7 @@ type TStorageErrorReport = {
  *
  * The package does not export it: the stores and the storage helpers share it.
  */
-const reportStorageError = ({ source, kind, error, onError }: TStorageErrorReport): void => {
+const reportStorageError = ({ source, kind, error, onError }: TReportStorageErrorOptions): void => {
   console.log(`Error in ${source} (${kind}) :`, error)
 
   try {

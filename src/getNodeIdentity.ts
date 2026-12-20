@@ -1,4 +1,5 @@
 import { getNodeKey } from './getNodeKey'
+import { isNodeAlive } from './isNodeAlive'
 
 /**
  * The identity of a node, for data that a plugin keeps about it.
@@ -18,6 +19,10 @@ import { getNodeKey } from './getNodeKey'
  * const identity = getNodeIdentity(component)   // 'a1b2…' | '12:34' | null
  */
 const getNodeIdentity = (node: BaseNode): string | null => {
+  if (!isNodeAlive(node)) {
+    return null
+  }
+
   const key = getNodeKey(node)
 
   if (key) {

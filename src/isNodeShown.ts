@@ -1,4 +1,5 @@
 import { isLayerVisible } from './isLayerVisible'
+import { isNodeAlive } from './isNodeAlive'
 
 /**
  * Whether a node is really on the canvas: its own flag and each frame above it, up to the page.
@@ -17,6 +18,10 @@ import { isLayerVisible } from './isLayerVisible'
  * const pointedAt = figma.currentPage.selection.filter(isNodeShown)
  */
 const isNodeShown = (node: BaseNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     let current: BaseNode | null = node
 

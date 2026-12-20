@@ -1,3 +1,4 @@
+import { isNodeAlive } from './isNodeAlive'
 import { MAX_ANCESTOR_STEPS } from './maxAncestorSteps'
 
 /**
@@ -16,6 +17,10 @@ import { MAX_ANCESTOR_STEPS } from './maxAncestorSteps'
  * isInstanceNode(node) || hasInstanceAncestor(node)     // "is it untouchable"
  */
 const hasInstanceAncestor = (node: BaseNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     if (!('parent' in node) || !node.parent) {
       return false

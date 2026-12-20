@@ -1,3 +1,4 @@
+import { isNodeAlive } from './isNodeAlive'
 import { isVariableAlias } from './isVariableAlias'
 
 /** Where the helper found a binding. The place also gives the meaning of the binding. */
@@ -43,6 +44,10 @@ export type TBoundVariableRef = {
  * // → [{ field: 'fills', index: 0, variableId: 'VariableID:88:973', source: 'field' }]
  */
 const getBoundVariableRefs = (node: SceneNode): TBoundVariableRef[] => {
+  if (!isNodeAlive(node)) {
+    return []
+  }
+
   const refs: TBoundVariableRef[] = []
 
   /* The nested object and the instance properties describe the same binding twice */

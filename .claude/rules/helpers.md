@@ -24,6 +24,7 @@ Start: [`src/index.ts`](../../src/index.ts). The conventions that a project sees
 - Derive a type from a type of Figma: `Pick`, an indexed access, `Extract`, `Parameters`. Do not copy its shape.
 - Check a list of the values of a Figma union with `satisfies Record<TUnion, …>`. Then a new value of `@figma/plugin-typings` stops the build.
 - Log an unexpected error as `console.log('Error in <name>() :', error)`. An expected refusal of Figma gets no log, by `docs/usage.md`.
+- Check a node with `isNodeAlive` before the `try` of a helper. A deleted node is a normal case, so it gets no log.
 - Report a failure of a store with `reportStorageError`. Its log line also has the kind of the failure.
 - Guard each call of a function of the project, for example `onChange`. Its error goes to the log and does not stop the helper.
 - The package knows nothing of a project that uses it. No names, paths or rules of a project in the code or the docs.

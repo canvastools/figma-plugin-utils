@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * Whether a node already has a relaunch command.
  *
@@ -13,6 +15,10 @@
  * if (!hasRelaunchCommand(node, 'run')) setRelaunchCommand(node, 'run', 'Open the plugin')
  */
 const hasRelaunchCommand = (node: BaseNode, command: string): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     return command in node.getRelaunchData()
   } catch (error) {

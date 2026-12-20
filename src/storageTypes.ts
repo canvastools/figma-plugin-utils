@@ -45,7 +45,7 @@ export type TStoreOptions<T extends TVersionedData> = {
   version: number
   /** The shape that the store writes on a first run and merges in for an absent key. */
   defaults: T
-  /** The store calls it for a failed read or write, after the log. */
+  /** The store calls it for a failed read, a failed write and a corrupt value, after the log. */
   onError?: TStorageErrorHandler
 }
 
@@ -54,7 +54,7 @@ export type TNodeStoreOptions = {
   key: string
   /** The store writes it into each entry as `lastUsedVersion`. */
   version: number
-  /** The store calls it for a failed write, after the log. */
+  /** The store calls it for a failed write and for data that is not JSON, after the log. */
   onError?: TStorageErrorHandler
 }
 

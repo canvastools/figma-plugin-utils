@@ -1,3 +1,5 @@
+import { isNodeAlive } from './isNodeAlive'
+
 /**
  * Whether a node is a component in a component set: one variant of a component, not a separate component.
  *
@@ -11,6 +13,10 @@
  * - Use `getComponentSetOfVariant` when you need the set. This helper returns a boolean and does not narrow the type.
  */
 const isComponentSetVariant = (node: BaseNode): boolean => {
+  if (!isNodeAlive(node)) {
+    return false
+  }
+
   try {
     if (node.type === 'COMPONENT' && node.parent && node.parent.type === 'COMPONENT_SET') {
       return true
