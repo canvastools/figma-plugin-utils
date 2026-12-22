@@ -32,28 +32,11 @@ The files of `.claude/shared` belong to the project, so the project can change t
 - Write an exception when the rule stays and one case differs. An exception is stronger than each other rule.
 - Ask the user before both of these changes.
 
-## `CLAUDE.md`
+## The form of the documents
 
-`CLAUDE.md` is the entry: it says what the project is and where the other knowledge is.
-
-- Write only what the sections of the template name, from the description to the list of the documents. Put each other fact in its own document.
-- Put each command in the group of its moment: `Development`, `Checks`, `Fixes`, `Build`, `Release`. Write no empty group, and add a group only for commands that fit none.
-- Put a command in `Checks` only when it changes no file. The workflow and the review run this group without a question.
-- Do not write a part of a command, for example `lint:docs` when `lint` runs it. Add a comment to a command only when its name does not explain it.
-- Put a step into `Before a pull request` only when each pull request needs it. Put a check that nobody can skip into CI.
-- Add a description to each document of the list: what it holds and why it is useful.
-- Import a document with `@` only when each task needs it. Use a link for each other document, and write when to read it.
-- Add a new file of `.claude/references` to the list. Claude does not find it without the list.
-
-## A rule file
-
-A rule file describes one feature or one area. A task that names a feature then finds its files without a search.
-
-- Put the files of the feature in the field `paths` of the frontmatter. Claude loads the rule by this field.
+- Read [`documents.md`](documents.md) before you change `CLAUDE.md`, or create, split or shorten a rule file. Claude does not load it.
 - Update the rule file in the same change that adds, moves or deletes a file of the feature.
-- Start the file with its title and one sentence that says what it covers. Both are also its line in `.claude/rules/index.md`.
-- Add a link `Start` to the file that explains the rest. Add `Connections` for what the imports do not show.
-- Update the line of `index.md` when the title or the first sentence changes.
+- Read each rule file that a hook or the index names for your files. A change through the shell does not load it.
 
 ## Rules during the work
 
@@ -64,6 +47,7 @@ The rules are a part of the change, as the code is. The user accepts them togeth
 - Put the rule into the file that covers the feature, the larger feature or the area. A new feature is often a part of one of them.
 - Add the new files of the feature to `paths` of that file.
 - Create a rule file only when no file covers the subject. Add its line to `index.md`.
+- Write the rule, its reason and its limit in two or three sentences. Do not describe how the code works.
 - Change or remove the rule that the change makes false.
 - Ask the user for the reason when you do not know it. Do not guess a reason.
 - Do not ask for permission before you write into a rule file. An exception and a change of `.claude/shared` still need it.

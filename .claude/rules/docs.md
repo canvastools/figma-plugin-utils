@@ -37,7 +37,7 @@ The JSDoc of a helper has three sections, in this order:
 
 `docs/` is the documentation for the code that uses the package, next to the JSDoc. It goes into the package.
 The reader of `docs/` is a model in a project. It knows the task of the project, not the code of the package.
-It must use the package from `docs/` and the JSDoc alone. `docs/usage.md` is the entry, and a project imports it.
+It must use the package from `docs/` and the JSDoc alone. `docs/usage.md` is the entry, and the `CLAUDE.md` of a project links to it.
 
 - Write in `docs/` a rule that is true for many exports, and the way to put the exports together.
 - Write a rule of one export in its JSDoc. Do not repeat a JSDoc in `docs/`.

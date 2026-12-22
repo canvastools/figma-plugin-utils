@@ -5,24 +5,23 @@ The formatter and the linter of the project decide the form, and this file decid
 
 ## Clear before short
 
-- Select the code that is easier to read, also when it is longer.
+- Select the code that is easier to read, also when it is longer. Do not use a trick that needs an explanation.
 - Write one step in one line. Give a name to a result in the middle of a long expression.
 - Do not put a ternary into another ternary. Use `if` or a separate function.
-- Do not use a trick that needs an explanation, when simple code gives the same result.
 
 ## Names
 
 - Name a thing by its meaning in the project, not by its type: `unpaidOrders`, not `list`.
 - Write full words. Use a short form only when it is common: `id`, `url`.
-- Start the name of a boolean with `is`, `has` or `can`. Do not put "not" into the name.
+- Start the name of a boolean, and of a function that answers a question, with `is`, `has` or `can`. Do not put "not" into the name.
 - Start the name of a function with its action: `saveCart`, `createLogger`.
-- Use `to` for a function that changes the form of a value: `toFileName`. Use `is`, `has` or `can` for a function that answers a question.
+- Use `to` for a function that changes the form of a value: `toFileName`.
 - Give a name to a number or a text with a special meaning: `MAX_RETRIES`, not `3`.
 
 ## Functions
 
 - Give one task to one function. Divide it when its parts need titles.
-- Return early for the special cases. The main path then stays flat.
+- Return early for the special cases.
 - Use an object for the parameters when there are more than three, or when a call has a bare `true`.
 - Do not change a parameter. Return a new value.
 - Keep a calculation apart from an action such as a request or a write to a storage.
@@ -42,7 +41,7 @@ The formatter and the linter of the project decide the form, and this file decid
 ## Types and errors
 
 - Describe the data with exact types. Do not turn off a check of the types to hide an error.
-- Do not catch an error without an action. Handle it, or let it go to the caller.
+- Do not catch an error without an action. Let it go to the caller.
 
 ## A change
 
