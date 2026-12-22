@@ -104,7 +104,7 @@ When CI fails, read the log and find the cause first.
 Write a report to the user when the attempts stop without a result, or when the cause is in CI:
 
 1. Show the failed check, the reason from its log, and each attempt with its result.
-2. Propose the solutions, and say which one you recommend.
+2. Propose the solutions by `Choices` of [`work-with-user.md`](work-with-user.md): the consequences of each one, and the one that you recommend.
 3. Wait for the permission of the user. Do not change or merge anything before it.
 
 ## 4. Merge
@@ -124,7 +124,7 @@ When: CI passes on the last commit, the pull request has no conflict, and the se
 
 When the pull request has a conflict:
 
-1. Show the user each conflict and propose a solution for it.
+1. Show the user each conflict and propose a solution for it. Say what each side loses with this solution.
 2. Merge the main branch of the remote into the branch of the change. Solve the conflict there.
 3. Run the checks, then commit and push the result. Go on with the step `CI`.
 
