@@ -29,9 +29,9 @@ jobs:
       is_new: ${{ steps.version.outputs.is_new }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -53,7 +53,7 @@ jobs:
 
       # After the other steps: Prettier and ESLint do not read the folder of the plugin.
       - name: Get frontend-rulekeeper
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: alexssh/frontend-rulekeeper
           ref: ${{ env.RULEKEEPER_REF }}
@@ -108,9 +108,9 @@ jobs:
       VERSION: ${{ needs.checks.outputs.version }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
@@ -124,7 +124,7 @@ jobs:
       - run: npm run build
 
       - name: Get frontend-rulekeeper
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: alexssh/frontend-rulekeeper
           ref: ${{ env.RULEKEEPER_REF }}
