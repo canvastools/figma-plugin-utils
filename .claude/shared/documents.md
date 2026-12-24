@@ -1,6 +1,6 @@
 # Documents for Claude
 
-How to write `CLAUDE.md` and a rule file, how to split a rule file and how to link the parts. Read this file before you change one of them, because Claude does not load it.
+How to write `CLAUDE.md`, `workflow.md` and a rule file, how to split a rule file and how to link the parts. Read this file before you change one of them, because Claude does not load it.
 The place of each fact is in [`knowledge.md`](knowledge.md), and the language is in [`language.md`](language.md).
 
 ## `CLAUDE.md`
@@ -9,13 +9,22 @@ The place of each fact is in [`knowledge.md`](knowledge.md), and the language is
 
 - Write only what the sections of the template name, from the description to the list of the documents. Put each other fact in its own document.
 - Put each command in the group of its moment: `Development`, `Checks`, `Fixes`, `Build`, `Release`. Write no empty group, and add a group only for commands that fit none.
-- Put a command in `Checks` only when it changes no file. The workflow and the review run this group without a question.
+- Put a command in `Checks` only when it changes no file. The agent and the review run this group without a question.
 - Do not write a part of a command, for example `lint:docs` when `lint` runs it. Add a comment to a command only when its name does not explain it.
-- Put a step into `Before a pull request` only when each pull request needs it. Put a check that nobody can skip into CI.
 - Import a document with `@` only when each task needs it. An import saves no context: Claude loads its full text in each session.
 - Use a link for each other document, and write what it holds and when to read it.
 - Use a link for a file outside the repository, also for a package that `node_modules` only links to. Claude skips such an import without an approval of the user.
 - Add a new file of `.claude/references` to the list. Claude does not find it without the list.
+
+## `workflow.md`
+
+`.claude/workflow.md` is the process of the project. Claude loads it in each session, so keep it short.
+The template proposes the sections `Branches`, `Permissions`, `Commit and push`, `Review`, `Pull request`, `CI`, `Merge` and `Release`.
+
+- Change, add or remove a section when the process of the project differs. The project decides the form of this file.
+- Write what the agent does, what it asks and where it stops. The commands stay in `CLAUDE.md`.
+- Put a check that nobody can skip into CI.
+- Move a long procedure that few tasks need into `.claude/references`, with a link and when to read it.
 
 ## A rule file
 

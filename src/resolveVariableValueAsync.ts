@@ -31,7 +31,7 @@ const MAX_ALIAS_HOPS = 8
  *
  * **Without a node.** `resolveForConsumer` answers the same question for a node, in the modes of that node.
  * A plugin that binds a variable to a node that it did not draw yet has no node. This helper is for that case.
- * Each consumer resolves to the default mode when nothing else is set.
+ * Each node resolves to the default mode when nothing else is set.
  * So it is the correct single answer for a variable with one value for each mode.
  *
  * The value at the end of the chain is as Figma keeps it: a number, a string, a boolean, a color or another stored shape.

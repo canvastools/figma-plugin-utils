@@ -63,6 +63,9 @@ jobs:
       - name: Check the rules and the links
         run: node .rulekeeper/scripts/rules-check.mjs
 
+      - name: Check the language of the documents and of the JSDoc
+        run: node .rulekeeper/scripts/language-check.mjs
+
       # An error other than E404 stops the run: npm did not answer, so the state of the version is not known.
       - name: Find out if the version is new
         id: version

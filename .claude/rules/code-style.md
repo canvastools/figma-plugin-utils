@@ -1,6 +1,7 @@
 # Code style
 
 How to write code that a person understands on the first read.
+The file belongs to the project. Change a rule here when it does not fit, and do not write an exception for it.
 The formatter and the linter of the project decide the form, and this file decides the rest. The comments are in [`documentation.md`](documentation.md).
 
 ## Clear before short
@@ -17,6 +18,7 @@ The formatter and the linter of the project decide the form, and this file decid
 - Start the name of a function with its action: `saveCart`, `createLogger`.
 - Use `to` for a function that changes the form of a value: `toFileName`.
 - Give a name to a number or a text with a special meaning: `MAX_RETRIES`, not `3`.
+- Keep the name of an export and of a public option of the released package, for example `midpoint` and `select`. A new name breaks the projects.
 
 ## Functions
 

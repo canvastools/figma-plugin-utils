@@ -5,7 +5,6 @@ These conventions apply to each JSDoc of the project, and to each file in `.clau
 The language is English in the style of ASD-STE100 (Simplified Technical English), with American spelling.
 The American spelling also applies to each comment in the code.
 Another language replaces English when `.claude/rules/exceptions.md` names it.
-The messages of the commits and the pull requests are also in English. The limits of this file do not apply to them.
 
 ## Words
 

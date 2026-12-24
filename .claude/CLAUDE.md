@@ -56,42 +56,25 @@ Run it after a change of `dependencies` or `devDependencies`, and commit the new
 npm run lockfile        # writes package-lock.json for CI. A new version does not need it
 ```
 
-### Release
-
-Set a version only by the steps of [`release.md`](shared/release.md). The merge of a new version into `main` publishes it: see [`rules/release.md`](rules/release.md).
-
-Set the version with the skill `frontend-rulekeeper:project-version`. Without the plugin, do these steps by hand:
-
-1. Rename `### Unpublished` in `CHANGELOG.md` to `### Version <version>`.
-2. Set the version in `package.json` and in `package-lock.json`.
-
-## CI
-
-GitHub Actions runs [`release.yml`](../.github/workflows/release.yml).
-
-| When                       | What CI does                                                                                                            |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Pull request into `main`   | The group `Checks`, the build, `scripts/check-package.mjs`, `scripts/check-version.mjs`, the `rules-check.mjs` of the plugin, the notes of a new version |
-| Merge into the main branch | The same checks. Then, only for a version that npm does not have: the tag, the GitHub release and the publish on npm     |
-
 ## Documents
+
+### Workflow
+
+How a change goes from the branch to the release. The file belongs to the project.
+
+- @workflow.md
 
 ### Shared rules
 
 The general rules of the work. The section `Shared rules and exceptions` of `knowledge.md` says how to change them.
 
 - @shared/work-with-user.md
-- @shared/workflow.md
 - @shared/language.md
-- @shared/code-style.md
-- @shared/documentation.md
 - @shared/knowledge.md
 
-Claude does not load these files. Read each one at its moment:
+Claude does not load this file. Read it at its moment:
 
-- [Pull request](shared/pull-request.md): before a review, a pull request, a wait for CI or a merge.
-- [Release](shared/release.md): before a change of the version or the changelog, and before a publish.
-- [Documents](shared/documents.md): before you change this file, or create, split or shorten a rule file.
+- [Documents](shared/documents.md): before you change this file or `workflow.md`, or create, split or shorten a rule file.
 
 ### Project rules
 

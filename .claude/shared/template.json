@@ -1,16 +1,11 @@
 {
   "plugin": "frontend-rulekeeper",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "files": {
-    "code-style.md": "a0df6e5f52f6c12b4663b8e7e53727e22e81a2e5",
-    "documentation.md": "0d860afdae8b62eedb0b4f8c50c18d6a6b96c13e",
-    "documents.md": "2ea482810b8eae5cbef76edbd0138c04e0ba967a",
-    "knowledge.md": "de89fab080d79a1f3e6227c8d84c44a1ea320827",
-    "language.md": "f18c036620d28e6fa04c24a243623d06d1ad1804",
-    "pull-request.md": "0bfb529b6607cb2cd5d1eae7c5b6b3c505f59910",
-    "release.md": "cf7d39fc2370e68108ffe7ec1942b8ecc1513ba0",
-    "work-with-user.md": "0850dddee31e9c81b1f538bc5ea29e4d3f8e1e8e",
-    "workflow.md": "a403439467d3786a0560269dba236af01db62e2e"
+    "documents.md": "8efb3f7170bf9fcb284c676b5410e632dd735c37",
+    "knowledge.md": "d448c788815a42d59464aa207d4826f14c95b038",
+    "language.md": "40055260ff67453521c560fc3520871c2242e8eb",
+    "work-with-user.md": "1f0047f8acf3b6e8797068648ffd037a839bd426"
   },
   "skipped": {}
 }

@@ -21,7 +21,7 @@ The section of a new version in `CHANGELOG.md` becomes the notes of the GitHub r
 
 ## When a run fails
 
-- **The job `checks` fails on `main`.** Nothing is published. Fix the cause in a new pull request with the same version, by [`exceptions.md`](exceptions.md).
+- **The job `checks` fails on `main`.** Nothing is published. Fix the cause in a new pull request with the same version, by the section `Release` of [`workflow.md`](../workflow.md).
 - **The publish on npm fails.** The GitHub release exists, and npm does not have the version. The next step depends on the cause:
   - The cause is not in the code, for example the settings on npm. Fix it, then select `Re-run failed jobs` on the page of the run. The job finds the release and does not create it again.
   - The cause is in the code. Release the fix as a new version. The tag and the archive of the old version stay on the old commit.
