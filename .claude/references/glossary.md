@@ -3,7 +3,7 @@
 Use one word for one concept. Use these words in the code, the comments, the JSDoc and the docs.
 Do not use a word of the last column in a text. The review of the plugin `frontend-rulekeeper` reads this table and checks it.
 
-The shared rules and the headings of `.claude` use "project" also for this repository.
+The documents of `.claude` use "project" also for this repository.
 
 - Add a word when the project uses two words for one concept.
 - Add a word that has a special meaning in the project.

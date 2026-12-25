@@ -1,15 +1,11 @@
 {
   "plugin": "frontend-rulekeeper",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "files": {
-    "code-style.md": "f74d52fa3929e3b98d38d0ca94f3c9fa12b14fb0",
-    "documentation.md": "0d860afdae8b62eedb0b4f8c50c18d6a6b96c13e",
-    "knowledge.md": "0d7c48efb0a9a2380f44d885389812afe7c765ed",
-    "language.md": "9143ea93a55086ef78b23884af89df095d1f5fe0",
-    "pull-request.md": "905b4486a9f4503b8781fa683598cef40247fd35",
-    "release.md": "cf7d39fc2370e68108ffe7ec1942b8ecc1513ba0",
-    "work-with-user.md": "5ac60fbee4a4e9777a4d0db5991be4c92ad38b9e",
-    "workflow.md": "a403439467d3786a0560269dba236af01db62e2e"
+    "documents.md": "8efb3f7170bf9fcb284c676b5410e632dd735c37",
+    "knowledge.md": "d448c788815a42d59464aa207d4826f14c95b038",
+    "language.md": "40055260ff67453521c560fc3520871c2242e8eb",
+    "work-with-user.md": "1f0047f8acf3b6e8797068648ffd037a839bd426"
   },
   "skipped": {}
 }

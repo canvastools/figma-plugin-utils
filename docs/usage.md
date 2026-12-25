@@ -1,7 +1,7 @@
 # figma-plugin-utils in a project
 
 The rules for each project that uses `figma-plugin-utils`. This file goes in the package, so it always matches the installed version.
-The `.claude/CLAUDE.md` of a project imports it: `@../node_modules/figma-plugin-utils/docs/usage.md`.
+The `.claude/CLAUDE.md` of a project links to it: `../node_modules/figma-plugin-utils/docs/usage.md`. Read it before you use a helper or a store.
 
 - Do not copy this file into a project. Do not edit it in `node_modules`.
 

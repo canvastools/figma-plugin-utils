@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 env:
-  # The commit of frontend-rulekeeper 1.0.1
-  RULEKEEPER_REF: fa339275e7c9b97ece51c84e80407bcbea7d809e
+  # The commit of frontend-rulekeeper 1.1.0
+  RULEKEEPER_REF: 0a387e5a8541012981b65228539de3c62d27a3e9
 
 jobs:
   checks:
@@ -29,9 +29,9 @@ jobs:
       is_new: ${{ steps.version.outputs.is_new }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -53,7 +53,7 @@ jobs:
 
       # After the other steps: Prettier and ESLint do not read the folder of the plugin.
       - name: Get frontend-rulekeeper
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: alexssh/frontend-rulekeeper
           ref: ${{ env.RULEKEEPER_REF }}
@@ -62,6 +62,9 @@ jobs:
 
       - name: Check the rules and the links
         run: node .rulekeeper/scripts/rules-check.mjs
+
+      - name: Check the language of the documents and of the JSDoc
+        run: node .rulekeeper/scripts/language-check.mjs
 
       # An error other than E404 stops the run: npm did not answer, so the state of the version is not known.
       - name: Find out if the version is new
@@ -108,9 +111,9 @@ jobs:
       VERSION: ${{ needs.checks.outputs.version }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
@@ -124,7 +127,7 @@ jobs:
       - run: npm run build
 
       - name: Get frontend-rulekeeper
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: alexssh/frontend-rulekeeper
           ref: ${{ env.RULEKEEPER_REF }}
