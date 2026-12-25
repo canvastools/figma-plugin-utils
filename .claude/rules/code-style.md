@@ -43,7 +43,7 @@ The formatter and the linter of the project decide the form, and this file decid
 ## Types and errors
 
 - Describe the data with exact types. Do not turn off a check of the types to hide an error.
-- Do not catch an error without an action. Let it go to the caller.
+- Do not catch an error without an action. Handle it, or let it go to the caller.
 
 ## A change
 

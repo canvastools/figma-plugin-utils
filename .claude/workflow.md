@@ -127,4 +127,4 @@ When: CI passes on the last commit, the pull request has no conflict, and the se
 **The publish.** The merge of a new version into `main` publishes it: CI creates the tag and the GitHub release, then publishes on npm. How it works, and what to do when it fails, is in [`release.md`](rules/release.md).
 
 - Say before the pull request which version its merge publishes on npm. Nobody can publish the same version again.
-- Do not publish from a local machine, and do not propose a tag.
+- Do not propose a tag.

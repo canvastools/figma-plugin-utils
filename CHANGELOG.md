@@ -5,6 +5,9 @@
 - Changed:
   - `docs/usage.md` asks for a link to it in the `CLAUDE.md` of a project, not for an import. Claude Code skips an import when a workspace links the package from another folder
 
+- Fixed:
+  - `resolveVariableValueAsync` followed one alias less than `maxHops`. A chain of exactly `maxHops` aliases gave `null`, and now it gives the value
+
 ### Version 2.5.0
 
 - Changed:

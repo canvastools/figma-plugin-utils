@@ -53,7 +53,8 @@ const resolveVariableValueAsync = async (
 
   let current: Variable | null = variable
 
-  for (let hop = 0; current && hop < maxHops; hop += 1) {
+  // One more pass than `maxHops`: the first pass reads the variable itself, before any alias.
+  for (let hop = 0; current && hop <= maxHops; hop += 1) {
     const collection = await lookup.collectionAsync(current.variableCollectionId)
 
     const modeId = collection ? (options.modes?.[collection.id] ?? collection.defaultModeId) : undefined

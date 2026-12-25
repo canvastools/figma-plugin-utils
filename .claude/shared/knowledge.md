@@ -46,7 +46,7 @@ The files of `.claude/shared` belong to the project, so the project can change t
 
 ## The form of the documents
 
-- Read [`documents.md`](documents.md) before you change `CLAUDE.md`, or create, split or shorten a rule file. Claude does not load it.
+- Read [`documents.md`](documents.md) before you change `CLAUDE.md` or `workflow.md`, or create, split or shorten a rule file. Claude does not load it.
 - Update the rule file in the same change that adds, moves or deletes a file of the feature.
 - Read each rule file that a hook or the index names for your files. A change through the shell does not load it.
 
