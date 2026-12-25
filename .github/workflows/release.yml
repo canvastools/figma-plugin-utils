@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 env:
-  # The commit of frontend-rulekeeper 1.1.0
-  RULEKEEPER_REF: 0a387e5a8541012981b65228539de3c62d27a3e9
+  # The commit of frontend-rulekeeper 2.0.0
+  RULEKEEPER_REF: 9688d89a1a0a4da1e6ea2006c8f1a7d162d590aa
 
 jobs:
   checks:
