@@ -1,7 +1,7 @@
 # Glossary
 
 Use one word for one concept. Use these words in the code, the comments, the JSDoc and the docs.
-Do not use a word of the last column in a text. The review of the plugin `frontend-rulekeeper` reads this table and checks it.
+Do not use a word of the last column in a text. The review of the plugin `web-rulekeeper` reads this table and checks it.
 
 The documents of `.claude` use "project" also for this repository.
 

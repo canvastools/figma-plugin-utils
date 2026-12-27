@@ -33,7 +33,7 @@ The project works in the branch `dev`. The main branch is `main`: it always hold
 5. Ask for the permission, then commit and push at once.
 6. Ask: "Continue with changes, open a pull request, or open it and merge it when CI passes?" Skip the question during the steps of a pull request, and when the user asked only for a push.
 
-- Run `language-check.mjs --changed HEAD` of the plugin `frontend-rulekeeper` before a commit with a JSDoc, `.claude` or `docs`. The hook of the plugin runs `rules-check.mjs`.
+- Run `language-check.mjs --changed HEAD` of the plugin `web-rulekeeper` before a commit with a JSDoc, `.claude` or `docs`. The hook of the plugin runs `rules-check.mjs`.
 - Write the message in English, as one command of a maximum of 72 characters: `Remove a cart after 30 days`. Write the reason in the body, when the change does not show it.
 - Keep the commit on this computer when the user asks for a commit without a push.
 - Stop when the remote has commits that the local branch does not have. Show them and ask what to do.
@@ -43,7 +43,7 @@ The project works in the branch `dev`. The main branch is `main`: it always hold
 The commits of `dev` that `main` does not have get one review, before their pull request. The review then sees how the commits work together. Do not start it after a commit, after a fix for CI, or after a merge of `main` into `dev`.
 
 1. Ask the user what to do with each change that is not in a commit.
-2. Start the skill `frontend-rulekeeper:project-review` in this session, with the task below. Without the skill, give the task to a subagent, because it does not have the opinion of the author.
+2. Start the skill `web-rulekeeper:project-review` in this session, with the task below. Without the skill, give the task to a subagent, because it does not have the opinion of the author.
 3. Show each problem, and each candidate that you rejected with the reason. Go on to the pull request only when there is no problem.
 4. Wait until the user selects the problems to fix. Fix them, and add each other real problem to `.claude/rules/gaps.md`.
 5. Commit the fixes and the gaps together. Then ask: "Continue with changes, review the fixes, or go on to the pull request?"
@@ -78,7 +78,7 @@ GitHub Actions runs [`release.yml`](../.github/workflows/release.yml).
 | Pull request into `main` | The group `Checks`, the build, `scripts/check-package.mjs`, `scripts/check-version.mjs`, `rules-check.mjs` and `language-check.mjs` of the plugin, the notes of a new version |
 | Merge into `main`        | The same checks. Then, only for a version that npm does not have: the tag, the GitHub release and the publish on npm                                                          |
 
-- Wait for the result of the last commit yourself, with the skill `frontend-rulekeeper:project-wait-ci`. Without it, look each two minutes, 15 times at most.
+- Wait for the result of the last commit yourself, with the skill `web-rulekeeper:project-wait-ci`. Without it, look each two minutes, 15 times at most.
 - Tell the user when CI has no checks after five minutes or no result after 30 minutes, and stop.
 - When CI fails, read the log and find the cause first.
 - Fix a cause in the change yourself, with a maximum of three attempts for one pull request. These commits need no permission.
@@ -115,7 +115,7 @@ When: CI passes on the last commit, the pull request has no conflict, and the se
 **The version.** Its commit is the last one before the pull request, so that CI checks the release before the merge.
 
 1. Ask if the pull request is a release. Propose a patch, minor or major version with the reason.
-2. Set the version with the skill `frontend-rulekeeper:project-version`. Without the plugin, rename `### Unpublished` in `CHANGELOG.md` to `### Version <version>`, then set the version in `package.json` and in `package-lock.json`.
+2. Set the version with the skill `web-rulekeeper:project-version`. Without the plugin, rename `### Unpublished` in `CHANGELOG.md` to `### Version <version>`, then set the version in `package.json` and in `package-lock.json`.
 3. Commit the version and the changelog. Put the changes of the version into the description of the pull request, and do not start a new review.
 
 - Leave the changes under `### Unpublished` when the pull request is not a release. Skip the other steps.

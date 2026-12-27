@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 env:
-  # The commit of frontend-rulekeeper 2.0.0
-  RULEKEEPER_REF: 9688d89a1a0a4da1e6ea2006c8f1a7d162d590aa
+  # The commit of web-rulekeeper 3.0.0
+  RULEKEEPER_REF: 77116298c357c2ec16aa5249280b2b808236aaf3
 
 jobs:
   checks:
@@ -52,10 +52,10 @@ jobs:
         run: node scripts/check-package.mjs
 
       # After the other steps: Prettier and ESLint do not read the folder of the plugin.
-      - name: Get frontend-rulekeeper
+      - name: Get web-rulekeeper
         uses: actions/checkout@v7
         with:
-          repository: alexssh/frontend-rulekeeper
+          repository: alexssh/web-rulekeeper
           ref: ${{ env.RULEKEEPER_REF }}
           path: .rulekeeper
           persist-credentials: false
@@ -126,10 +126,10 @@ jobs:
 
       - run: npm run build
 
-      - name: Get frontend-rulekeeper
+      - name: Get web-rulekeeper
         uses: actions/checkout@v7
         with:
-          repository: alexssh/frontend-rulekeeper
+          repository: alexssh/web-rulekeeper
           ref: ${{ env.RULEKEEPER_REF }}
           path: .rulekeeper
           persist-credentials: false

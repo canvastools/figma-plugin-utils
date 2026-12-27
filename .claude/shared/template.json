@@ -1,9 +1,9 @@
 {
-  "plugin": "frontend-rulekeeper",
-  "version": "2.0.0",
+  "plugin": "web-rulekeeper",
+  "version": "3.0.0",
   "files": {
     "documents.md": "8efb3f7170bf9fcb284c676b5410e632dd735c37",
-    "knowledge.md": "d448c788815a42d59464aa207d4826f14c95b038",
+    "knowledge.md": "39565083e46b0806769f6b90aba1dfacd126e20d",
     "language.md": "40055260ff67453521c560fc3520871c2242e8eb",
     "work-with-user.md": "1f0047f8acf3b6e8797068648ffd037a839bd426"
   },
