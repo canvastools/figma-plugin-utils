@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 env:
-  # The commit of web-rulekeeper 3.0.0
-  RULEKEEPER_REF: 77116298c357c2ec16aa5249280b2b808236aaf3
+  # The commit of web-rulekeeper 4.0.2
+  RULEKEEPER_REF: d854b1fad9788c96dada74b7d955082d391621e4
 
 jobs:
   checks:
@@ -93,7 +93,7 @@ jobs:
       # It fails when CHANGELOG.md has no changes for the version, so a pull request shows it before the merge.
       - name: Check the release notes
         if: steps.version.outputs.is_new == 'true'
-        run: node .rulekeeper/scripts/version.mjs notes "${{ steps.version.outputs.version }}"
+        run: node scripts/release-notes.mjs "${{ steps.version.outputs.version }}"
 
   release:
     needs: checks
@@ -126,16 +126,8 @@ jobs:
 
       - run: npm run build
 
-      - name: Get web-rulekeeper
-        uses: actions/checkout@v7
-        with:
-          repository: alexssh/web-rulekeeper
-          ref: ${{ env.RULEKEEPER_REF }}
-          path: .rulekeeper
-          persist-credentials: false
-
       - name: Write the release notes
-        run: node .rulekeeper/scripts/version.mjs notes "$VERSION" > RELEASE_NOTES.md
+        run: node scripts/release-notes.mjs "$VERSION" > RELEASE_NOTES.md
 
       # Before the publish: a failed publish leaves a release that a re-run of the job completes.
       # A re-run finds the release and does not create it again.

@@ -8,7 +8,7 @@ It is built with TypeScript and Vite and has no runtime dependencies.
 - `src/index.ts`: the entry for the plugin sandbox. It exports each helper.
 - `src/ui.ts`: the entry `figma-plugin-utils/ui`. It exports only the helpers that do not use the Figma API.
 - `docs/`: the documentation for the projects. It goes in the package.
-- `scripts/`: the checks of the package and of the version for CI, and the update of `package-lock.json`.
+- `scripts/`: the checks of the package and of the version for CI, the notes of a release, and the update of `package-lock.json`.
 
 ## Commands
 
@@ -64,11 +64,17 @@ How a change goes from the branch to the release. The file belongs to the projec
 
 - @workflow.md
 
+### Work and code
+
+How to work with the user, and how to write the code. The files belong to the project.
+
+- @work-with-user.md
+- @code-style.md
+
 ### Shared rules
 
 The general rules of the work. The section `Shared rules and exceptions` of `knowledge.md` says how to change them.
 
-- @shared/work-with-user.md
 - @shared/language.md
 - @shared/knowledge.md
 
@@ -80,7 +86,7 @@ Claude does not load this file. Read it at its moment:
 
 - [Rules](rules/index.md) - the features and the areas of the project, one file for each. Read the file of a feature before work on it or a review of it. Claude loads this list without an import.
 - [Exceptions](rules/exceptions.md) - the cases where a rule does not apply. An exception is stronger than each other rule.
-- [Gaps](rules/gaps.md) - what is wrong, not measured or not built. Read it when you plan work, because Claude does not load it.
+- [Gaps](rules/gaps.md) - what is wrong, not measured, not built or not decided. Read it when you plan work, because Claude does not load it.
 
 ### More documents
 

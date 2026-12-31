@@ -1,11 +1,10 @@
 {
   "plugin": "web-rulekeeper",
-  "version": "3.0.0",
+  "version": "4.0.2",
   "files": {
-    "documents.md": "8efb3f7170bf9fcb284c676b5410e632dd735c37",
-    "knowledge.md": "39565083e46b0806769f6b90aba1dfacd126e20d",
-    "language.md": "40055260ff67453521c560fc3520871c2242e8eb",
-    "work-with-user.md": "1f0047f8acf3b6e8797068648ffd037a839bd426"
+    "documents.md": "a5b50472ccda54ef4c10f56a21434b6aa35f120d",
+    "knowledge.md": "37a0ff0e92d904ba23ead740caa4e773a618219e",
+    "language.md": "40055260ff67453521c560fc3520871c2242e8eb"
   },
   "skipped": {}
 }

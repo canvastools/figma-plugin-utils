@@ -5,7 +5,7 @@ paths:
 
 # Gaps and unfinished work
 
-The open points of the project: what is wrong, not measured or not built. Read this file when you plan work.
+The open points of the project: what is wrong, not measured, not built or not decided. Read this file when you plan work.
 
 ## Known wrong, not fixed
 
@@ -16,3 +16,5 @@ The open points of the project: what is wrong, not measured or not built. Read t
 ## Not built
 
 - The package has no tests.
+
+## Not decided

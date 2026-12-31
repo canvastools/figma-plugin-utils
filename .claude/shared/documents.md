@@ -1,13 +1,13 @@
 # Documents for Claude
 
-How to write `CLAUDE.md`, `workflow.md` and a rule file, how to split a rule file and how to link the parts. Read this file before you change one of them, because Claude does not load it.
+How to write `CLAUDE.md`, `workflow.md` and a rule file, how to split a rule file and how to link the parts.
 The place of each fact is in [`knowledge.md`](knowledge.md), and the language is in [`language.md`](language.md).
 
 ## `CLAUDE.md`
 
 `CLAUDE.md` is the entry: it says what the project is and where the other knowledge is.
 
-- Write only what the sections of the template name, from the description to the list of the documents. Put each other fact in its own document.
+- Write only what the sections of the template name. Put each other fact in its own document.
 - Put each command in the group of its moment: `Development`, `Checks`, `Fixes`, `Build`, `Release`. Write no empty group, and add a group only for commands that fit none.
 - Put a command in `Checks` only when it changes no file. The agent and the review run this group without a question.
 - Do not write a part of a command, for example `lint:docs` when `lint` runs it. Add a comment to a command only when its name does not explain it.
@@ -19,9 +19,8 @@ The place of each fact is in [`knowledge.md`](knowledge.md), and the language is
 ## `workflow.md`
 
 `.claude/workflow.md` is the process of the project. Claude loads it in each session, so keep it short.
-The template proposes the sections `Branches`, `Permissions`, `Commit and push`, `Review`, `Pull request`, `CI`, `Merge` and `Release`.
 
-- Change, add or remove a section when the process of the project differs. The project decides the form of this file.
+- Write the sections that the process needs. The usual ones are `Branches`, `Permissions`, `Commit and push`, `Review`, `Pull request`, `CI`, `Merge` and `Release`.
 - Write what the agent does, what it asks and where it stops. The commands stay in `CLAUDE.md`.
 - Put a check that nobody can skip into CI.
 - Move a long procedure that few tasks need into `.claude/references`, with a link and when to read it.
@@ -46,7 +45,9 @@ Write what a reader of the code cannot know, and leave out the rest:
 
 ## The size
 
-- Write a maximum of 200 lines in a rule file and in `CLAUDE.md`. Split or shorten a file above 300 lines.
+- Aim for a maximum of 200 lines in a rule file and in `CLAUDE.md`.
+- Between 200 and 300 lines, remove only what the code shows. Do not split the file for its size.
+- Split or shorten a file above 300 lines.
 - Remove first what the code shows, then split. A split of a text that nobody needs only hides it.
 
 ## The split of a rule file

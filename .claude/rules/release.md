@@ -3,6 +3,7 @@ paths:
   - '.github/workflows/release.yml'
   - 'scripts/check-package.mjs'
   - 'scripts/check-version.mjs'
+  - 'scripts/release-notes.mjs'
   - 'scripts/update-lockfile.mjs'
 ---
 
